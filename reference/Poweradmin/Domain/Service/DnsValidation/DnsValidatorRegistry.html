@@ -148,6 +148,26 @@ or one the admin listed in dns.domain_record_types / dns.reverse_record_types.</
                     bool
                 </div>
                 <div class="col-md-8">
+                    <a href="#method_isAllowedByTypeLists">isAllowedByTypeLists</a>(string $recordType, string|null $zoneName)
+        
+                                            <p><p>Whether dns.domain_record_types / dns.reverse_record_types permit the type in a zone.</p></p>                </div>
+                <div class="col-md-2"></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    static&nbsp;bool
+                </div>
+                <div class="col-md-8">
+                    <a href="#method_typeListsAllow">typeListsAllow</a>(<a href="../../../../Poweradmin/Domain/Config/ConfigurationInterface.html"><abbr title="Poweradmin\Domain\Config\ConfigurationInterface">ConfigurationInterface</abbr></a> $config, string $recordType, string|null $zoneName)
+        
+                                            <p><p>{isAllowedByTypeLists()} for callers that write without building the registry.</p></p>                </div>
+                <div class="col-md-2"></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    bool
+                </div>
+                <div class="col-md-8">
                     <a href="#method_isTypeSupportedByServer">isTypeSupportedByServer</a>(string $recordType)
         
                                             <p><p>False only when the connected PowerDNS version is known and predates the type.</p></p>                </div>
@@ -171,7 +191,7 @@ or one the admin listed in dns.domain_record_types / dns.reverse_record_types.</
             <div id="method-details">
                     <div class="method-item">
                     <h3 id="method___construct">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Domain/Service/DnsValidation/DnsValidatorRegistry.php#L48">at line 48</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Domain/Service/DnsValidation/DnsValidatorRegistry.php#L49">at line 49</a></div>
         <code>                    
     <strong>__construct</strong>(<a href="../../../../Poweradmin/Domain/Config/ConfigurationInterface.html"><abbr title="Poweradmin\Domain\Config\ConfigurationInterface">ConfigurationInterface</abbr></a> $config, <a href="../../../../Poweradmin/Domain/Port/DnsBackendProviderInterface.html"><abbr title="Poweradmin\Domain\Port\DnsBackendProviderInterface">DnsBackendProviderInterface</abbr></a> $backendProvider, <a target="_blank" rel="noopener" href="https://www.php.net/Closure">Closure</a>|null $capabilities = null)
         </code>
@@ -217,7 +237,7 @@ called only when a version-dependent type or SVCB/HTTPS parameter is validated</
             </div>
                     <div class="method-item">
                     <h3 id="method_getValidator">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Domain/Service/DnsValidation/DnsValidatorRegistry.php#L134">at line 134</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Domain/Service/DnsValidation/DnsValidatorRegistry.php#L135">at line 135</a></div>
         <code>                    <a href="../../../../Poweradmin/Domain/Service/DnsValidation/DnsRecordValidatorInterface.html"><abbr title="Poweradmin\Domain\Service\DnsValidation\DnsRecordValidatorInterface">DnsRecordValidatorInterface</abbr></a>
     <strong>getValidator</strong>(string $recordType)
         </code>
@@ -260,7 +280,7 @@ called only when a version-dependent type or SVCB/HTTPS parameter is validated</
             </div>
                     <div class="method-item">
                     <h3 id="method_isKnownType">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Domain/Service/DnsValidation/DnsValidatorRegistry.php#L145">at line 145</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Domain/Service/DnsValidation/DnsValidatorRegistry.php#L146">at line 146</a></div>
         <code>                    bool
     <strong>isKnownType</strong>(string $recordType)
         </code>
@@ -303,8 +323,111 @@ or one the admin listed in dns.domain_record_types / dns.reverse_record_types.</
 
             </div>
                     <div class="method-item">
+                    <h3 id="method_isAllowedByTypeLists">
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Domain/Service/DnsValidation/DnsValidatorRegistry.php#L174">at line 174</a></div>
+        <code>                    bool
+    <strong>isAllowedByTypeLists</strong>(string $recordType, string|null $zoneName)
+        </code>
+    </h3>
+    <div class="details">    
+            
+    
+            
+
+        <div class="method-description">
+                            <p><p>Whether dns.domain_record_types / dns.reverse_record_types permit the type in a zone.</p></p>                <p><p>An unset list does not restrict that kind of zone. SOA and the DNSSEC types stay allowed, as the
+type picker adds them itself. Without a zone name (a template) the type must fit either kind,
+where an unset list stands for that kind's default types, as in the template type picker.</p></p>        
+        </div>
+        <div class="tags">
+                            <h4>Parameters</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td>string</td>
+                <td>$recordType</td>
+                <td></td>
+            </tr>
+                    <tr>
+                <td>string|null</td>
+                <td>$zoneName</td>
+                <td></td>
+            </tr>
+            </table>
+
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td>bool</td>
+            <td></td>
+        </tr>
+    </table>
+
+            
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
+                    <h3 id="method_typeListsAllow">
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Domain/Service/DnsValidation/DnsValidatorRegistry.php#L182">at line 182</a></div>
+        <code>        static            bool
+    <strong>typeListsAllow</strong>(<a href="../../../../Poweradmin/Domain/Config/ConfigurationInterface.html"><abbr title="Poweradmin\Domain\Config\ConfigurationInterface">ConfigurationInterface</abbr></a> $config, string $recordType, string|null $zoneName)
+        </code>
+    </h3>
+    <div class="details">    
+            
+    
+            
+
+        <div class="method-description">
+                            <p><p>{isAllowedByTypeLists()} for callers that write without building the registry.</p></p>                        
+        </div>
+        <div class="tags">
+                            <h4>Parameters</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td><a href="../../../../Poweradmin/Domain/Config/ConfigurationInterface.html"><abbr title="Poweradmin\Domain\Config\ConfigurationInterface">ConfigurationInterface</abbr></a></td>
+                <td>$config</td>
+                <td></td>
+            </tr>
+                    <tr>
+                <td>string</td>
+                <td>$recordType</td>
+                <td></td>
+            </tr>
+                    <tr>
+                <td>string|null</td>
+                <td>$zoneName</td>
+                <td></td>
+            </tr>
+            </table>
+
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td>bool</td>
+            <td></td>
+        </tr>
+    </table>
+
+            
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
                     <h3 id="method_isTypeSupportedByServer">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Domain/Service/DnsValidation/DnsValidatorRegistry.php#L169">at line 169</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Domain/Service/DnsValidation/DnsValidatorRegistry.php#L222">at line 222</a></div>
         <code>                    bool
     <strong>isTypeSupportedByServer</strong>(string $recordType)
         </code>
@@ -347,7 +470,7 @@ or one the admin listed in dns.domain_record_types / dns.reverse_record_types.</
             </div>
                     <div class="method-item">
                     <h3 id="method_hasValidator">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Domain/Service/DnsValidation/DnsValidatorRegistry.php#L201">at line 201</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Domain/Service/DnsValidation/DnsValidatorRegistry.php#L254">at line 254</a></div>
         <code>                    bool
     <strong>hasValidator</strong>(string $recordType)
         </code>
@@ -392,7 +515,7 @@ or one the admin listed in dns.domain_record_types / dns.reverse_record_types.</
 
     
 </div><div id="footer">
-        Generated by <a href="https://github.com/code-lts/doctum">Doctum, a API Documentation generator and fork of Sami</a>.            <br/>Poweradmin 4.6.0, master branch, <a href="https://github.com/poweradmin/poweradmin/commit/196676a" rel="noreferrer" target="_blank">commit 196676a,</a> built 2026-11-28 20:03 UTC.</div></div>
+        Generated by <a href="https://github.com/code-lts/doctum">Doctum, a API Documentation generator and fork of Sami</a>.            <br/>Poweradmin 4.6.0, master branch, <a href="https://github.com/poweradmin/poweradmin/commit/d260c56" rel="noreferrer" target="_blank">commit d260c56,</a> built 2026-11-28 20:12 UTC.</div></div>
     </div>
     </body>
 

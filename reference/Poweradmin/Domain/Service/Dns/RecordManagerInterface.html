@@ -126,7 +126,7 @@
                     <a href="../../../../Poweradmin/Domain/Service/Dns/RecordWriteResult.html"><abbr title="Poweradmin\Domain\Service\Dns\RecordWriteResult">RecordWriteResult</abbr></a>
                 </div>
                 <div class="col-md-8">
-                    <a href="#method_addRecordGetId">addRecordGetId</a>(int $zone_id, string $name, string $type, string $content, int $ttl, mixed $prio, int $disabled = 0, bool $finalizeZone = true, array|null $comment = null, bool $dryRun = false, array $vacated = [])
+                    <a href="#method_addRecordGetId">addRecordGetId</a>(int $zone_id, string $name, string $type, string $content, int $ttl, mixed $prio, int $disabled = 0, bool $finalizeZone = true, array|null $comment = null, bool $dryRun = false, array $vacated = [], array $storedContents = [])
         
                                             <p><p>Add a record and return its ID</p></p>                </div>
                 <div class="col-md-2"></div>
@@ -267,9 +267,9 @@ itself.</p></p>                </div>
             </div>
                     <div class="method-item">
                     <h3 id="method_addRecordGetId">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Domain/Service/Dns/RecordManagerInterface.php#L63">at line 63</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Domain/Service/Dns/RecordManagerInterface.php#L65">at line 65</a></div>
         <code>                    <a href="../../../../Poweradmin/Domain/Service/Dns/RecordWriteResult.html"><abbr title="Poweradmin\Domain\Service\Dns\RecordWriteResult">RecordWriteResult</abbr></a>
-    <strong>addRecordGetId</strong>(int $zone_id, string $name, string $type, string $content, int $ttl, mixed $prio, int $disabled = 0, bool $finalizeZone = true, array|null $comment = null, bool $dryRun = false, array $vacated = [])
+    <strong>addRecordGetId</strong>(int $zone_id, string $name, string $type, string $content, int $ttl, mixed $prio, int $disabled = 0, bool $finalizeZone = true, array|null $comment = null, bool $dryRun = false, array $vacated = [], array $storedContents = [])
         </code>
     </h3>
     <div class="details">    
@@ -341,6 +341,12 @@ backend writes it in the same PATCH as the record, SQL ignores it</p></td>
                 <td><p>Stored content by id of records the same write removes
 first (an RRset replace); they no longer conflict</p></td>
             </tr>
+                    <tr>
+                <td>array</td>
+                <td>$storedContents</td>
+                <td><p>Content of the same type the write puts back (an RRset replace);
+keeping one passes the configured type lists</p></td>
+            </tr>
             </table>
 
             
@@ -362,7 +368,7 @@ first (an RRset replace); they no longer conflict</p></td>
             </div>
                     <div class="method-item">
                     <h3 id="method_editRecord">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Domain/Service/Dns/RecordManagerInterface.php#L82">at line 82</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Domain/Service/Dns/RecordManagerInterface.php#L97">at line 97</a></div>
         <code>                    <a href="../../../../Poweradmin/Domain/Service/Dns/RecordWriteResult.html"><abbr title="Poweradmin\Domain\Service\Dns\RecordWriteResult">RecordWriteResult</abbr></a>
     <strong>editRecord</strong>(array $record, bool $finalizeZone = true, array|null $comment = null, bool $dryRun = false, array $vacated = [])
         </code>
@@ -433,7 +439,7 @@ the writes in one transaction and roll back on any refusal.</p></td>
             </div>
                     <div class="method-item">
                     <h3 id="method_previewEdit">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Domain/Service/Dns/RecordManagerInterface.php#L93">at line 93</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Domain/Service/Dns/RecordManagerInterface.php#L108">at line 108</a></div>
         <code>                    <a href="../../../../Poweradmin/Domain/Service/Dns/RecordWriteResult.html"><abbr title="Poweradmin\Domain\Service\Dns\RecordWriteResult">RecordWriteResult</abbr></a>
     <strong>previewEdit</strong>(array $record)
         </code>
@@ -479,7 +485,7 @@ record leaves (null when it stays) and key its validated ones</p></td>
             </div>
                     <div class="method-item">
                     <h3 id="method_finalizeZone">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Domain/Service/Dns/RecordManagerInterface.php#L104">at line 104</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Domain/Service/Dns/RecordManagerInterface.php#L119">at line 119</a></div>
         <code>                    void
     <strong>finalizeZone</strong>(int $zoneId, bool $bumpSerial = true, bool $rrsetWritten = true)
         </code>
@@ -538,7 +544,7 @@ itself.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_deleteRecord">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Domain/Service/Dns/RecordManagerInterface.php#L113">at line 113</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Domain/Service/Dns/RecordManagerInterface.php#L128">at line 128</a></div>
         <code>                    <a href="../../../../Poweradmin/Domain/Service/Dns/RecordWriteResult.html"><abbr title="Poweradmin\Domain\Service\Dns\RecordWriteResult">RecordWriteResult</abbr></a>
     <strong>deleteRecord</strong>(int|string $rid, bool $finalizeZone = true, bool $dryRun = false)
         </code>
@@ -591,7 +597,7 @@ itself.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_editZoneComment">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Domain/Service/Dns/RecordManagerInterface.php#L123">at line 123</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Domain/Service/Dns/RecordManagerInterface.php#L138">at line 138</a></div>
         <code>                    <a href="../../../../Poweradmin/Domain/Service/Dns/RecordWriteResult.html"><abbr title="Poweradmin\Domain\Service\Dns\RecordWriteResult">RecordWriteResult</abbr></a>
     <strong>editZoneComment</strong>(int $zone_id, string $comment)
         </code>
@@ -641,7 +647,7 @@ itself.</p></p>
 
     
 </div><div id="footer">
-        Generated by <a href="https://github.com/code-lts/doctum">Doctum, a API Documentation generator and fork of Sami</a>.            <br/>Poweradmin 4.6.0, master branch, <a href="https://github.com/poweradmin/poweradmin/commit/196676a" rel="noreferrer" target="_blank">commit 196676a,</a> built 2026-11-28 20:03 UTC.</div></div>
+        Generated by <a href="https://github.com/code-lts/doctum">Doctum, a API Documentation generator and fork of Sami</a>.            <br/>Poweradmin 4.6.0, master branch, <a href="https://github.com/poweradmin/poweradmin/commit/d260c56" rel="noreferrer" target="_blank">commit d260c56,</a> built 2026-11-28 20:12 UTC.</div></div>
     </div>
     </body>
 

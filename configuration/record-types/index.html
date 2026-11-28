@@ -2634,6 +2634,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Customizing Reverse Zone Record Types">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#lists-limit-saves-too-v460" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lists Limit Saves Too (v4.6.0)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -7663,6 +7680,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Customizing Reverse Zone Record Types">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#lists-limit-saves-too-v460" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lists Limit Saves Too (v4.6.0)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -7887,8 +7921,20 @@ both forms the same way. Long values are fine: a 400-character key saves and is 
 <p>Similarly, you can customize which record types are available when editing reverse zones:</p>
 <div class="language-php highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="x">'reverse_record_types' =&gt; ['PTR', 'NS', 'SOA', 'TXT', 'CNAME'],</span>
 </code></pre></div>
+<h3 id="lists-limit-saves-too-v460">Lists Limit Saves Too (v4.6.0)<a class="headerlink" href="#lists-limit-saves-too-v460" title="Permanent link">&para;</a></h3>
+<p>From 4.6.0 a configured list also limits what a save accepts, not only what the type picker shows.
+A new record, or new content, of a type outside the list for that kind of zone is refused with
+"Invalid record type." on the web pages, in API v2 and in change requests. SOA and the DNSSEC
+types are always accepted.</p>
+<p>Records stored before you narrowed a list stay editable: a change to TTL, priority, disabled state
+or comment saves as long as the type and content stay the same. They can also be deleted. Before
+4.6.0 the lists only filtered the type picker.</p>
 <h2 id="zone-templates">Zone Templates<a class="headerlink" href="#zone-templates" title="Permanent link">&para;</a></h2>
 <p>When editing zone templates, Poweradmin will automatically show the combined list of both <code>domain_record_types</code> and <code>reverse_record_types</code> to ensure all potential record types for template use are available. If only one of the two is set, the other contributes only its common default set (not the longer default list).</p>
+<p>From 4.6.0 a template record must have a type from that combined list. Applying a template, or
+creating a zone from one, skips template records whose type the zone's list refuses (the apex SOA
+and NS are always written), and the zone edit page names them. Re-applying a template keeps the
+records of such a type that it wrote earlier.</p>
 <h2 id="pinning-popular-record-types-to-the-top-440">Pinning Popular Record Types to the Top (4.4.0)<a class="headerlink" href="#pinning-popular-record-types-to-the-top-440" title="Permanent link">&para;</a></h2>
 <p>By default, record types appear alphabetically in selectors. If you regularly create the same handful of record types, you can pin them to the top of every record type dropdown using <code>top_record_types</code>:</p>
 <div class="language-php highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="x">'dns' =&gt; [</span>
