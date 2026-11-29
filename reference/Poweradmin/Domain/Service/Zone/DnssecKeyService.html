@@ -106,7 +106,7 @@
             <p><p>Lists, adds, activates, deactivates and removes the DNSSEC keys of a zone
 the one way the web key pages and the API agree on: validate a new key
 against what the server offers, refuse changes when PowerDNS cannot be
-asked, has DNSSEC off or the zone is presigned, and audit what changed.</p></p>                    </div>
+asked, has DNSSEC off or the zone is presigned, secondary or consumer (removing a key stays open there), and audit what changed.</p></p>                    </div>
             
         
             <h2>Constants</h2>    <table class="table table-condensed">
@@ -132,7 +132,7 @@ asked, has DNSSEC off or the zone is presigned, and audit what changed.</p></p> 
                     
                 </div>
                 <div class="col-md-8">
-                    <a href="#method___construct">__construct</a>(<a href="../../../../Poweradmin/Domain/Port/ZoneKeyManagementInterface.html"><abbr title="Poweradmin\Domain\Port\ZoneKeyManagementInterface">ZoneKeyManagementInterface</abbr></a>&<a href="../../../../Poweradmin/Domain/Port/ZoneSigningInterface.html"><abbr title="Poweradmin\Domain\Port\ZoneSigningInterface">ZoneSigningInterface</abbr></a> $dnssec, <a href="../../../../Poweradmin/Domain/Port/AuditLoggerInterface.html"><abbr title="Poweradmin\Domain\Port\AuditLoggerInterface">AuditLoggerInterface</abbr></a> $audit, bool $dnssecEnabled = true)
+                    <a href="#method___construct">__construct</a>(<a href="../../../../Poweradmin/Domain/Port/ZoneKeyManagementInterface.html"><abbr title="Poweradmin\Domain\Port\ZoneKeyManagementInterface">ZoneKeyManagementInterface</abbr></a>&<a href="../../../../Poweradmin/Domain/Port/ZoneSigningInterface.html"><abbr title="Poweradmin\Domain\Port\ZoneSigningInterface">ZoneSigningInterface</abbr></a> $dnssec, <a href="../../../../Poweradmin/Domain/Port/AuditLoggerInterface.html"><abbr title="Poweradmin\Domain\Port\AuditLoggerInterface">AuditLoggerInterface</abbr></a> $audit, bool $dnssecEnabled = true, <a href="../../../../Poweradmin/Domain/Repository/DomainRepositoryInterface.html"><abbr title="Poweradmin\Domain\Repository\DomainRepositoryInterface">DomainRepositoryInterface</abbr></a>|null $domainRepository = null)
         
                                             <p class="no-description">No description</p>
                                     </div>
@@ -245,9 +245,9 @@ algorithm must be one offered for new keys.</p></p>                </div>
             <div id="method-details">
                     <div class="method-item">
                     <h3 id="method___construct">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Domain/Service/Zone/DnssecKeyService.php#L44">at line 44</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Domain/Service/Zone/DnssecKeyService.php#L46">at line 46</a></div>
         <code>                    
-    <strong>__construct</strong>(<a href="../../../../Poweradmin/Domain/Port/ZoneKeyManagementInterface.html"><abbr title="Poweradmin\Domain\Port\ZoneKeyManagementInterface">ZoneKeyManagementInterface</abbr></a>&<a href="../../../../Poweradmin/Domain/Port/ZoneSigningInterface.html"><abbr title="Poweradmin\Domain\Port\ZoneSigningInterface">ZoneSigningInterface</abbr></a> $dnssec, <a href="../../../../Poweradmin/Domain/Port/AuditLoggerInterface.html"><abbr title="Poweradmin\Domain\Port\AuditLoggerInterface">AuditLoggerInterface</abbr></a> $audit, bool $dnssecEnabled = true)
+    <strong>__construct</strong>(<a href="../../../../Poweradmin/Domain/Port/ZoneKeyManagementInterface.html"><abbr title="Poweradmin\Domain\Port\ZoneKeyManagementInterface">ZoneKeyManagementInterface</abbr></a>&<a href="../../../../Poweradmin/Domain/Port/ZoneSigningInterface.html"><abbr title="Poweradmin\Domain\Port\ZoneSigningInterface">ZoneSigningInterface</abbr></a> $dnssec, <a href="../../../../Poweradmin/Domain/Port/AuditLoggerInterface.html"><abbr title="Poweradmin\Domain\Port\AuditLoggerInterface">AuditLoggerInterface</abbr></a> $audit, bool $dnssecEnabled = true, <a href="../../../../Poweradmin/Domain/Repository/DomainRepositoryInterface.html"><abbr title="Poweradmin\Domain\Repository\DomainRepositoryInterface">DomainRepositoryInterface</abbr></a>|null $domainRepository = null)
         </code>
     </h3>
     <div class="details">    
@@ -278,6 +278,11 @@ algorithm must be one offered for new keys.</p></p>                </div>
                 <td>$dnssecEnabled</td>
                 <td></td>
             </tr>
+                    <tr>
+                <td><a href="../../../../Poweradmin/Domain/Repository/DomainRepositoryInterface.html"><abbr title="Poweradmin\Domain\Repository\DomainRepositoryInterface">DomainRepositoryInterface</abbr></a>|null</td>
+                <td>$domainRepository</td>
+                <td></td>
+            </tr>
             </table>
 
             
@@ -290,7 +295,7 @@ algorithm must be one offered for new keys.</p></p>                </div>
             </div>
                     <div class="method-item">
                     <h3 id="method_listKeys">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Domain/Service/Zone/DnssecKeyService.php#L51">at line 51</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Domain/Service/Zone/DnssecKeyService.php#L54">at line 54</a></div>
         <code>                    <a href="../../../../Poweradmin/Domain/Service/Zone/DnssecKeyResult.html"><abbr title="Poweradmin\Domain\Service\Zone\DnssecKeyResult">DnssecKeyResult</abbr></a>
     <strong>listKeys</strong>(string $zoneName)
         </code>
@@ -334,7 +339,7 @@ algorithm must be one offered for new keys.</p></p>                </div>
             </div>
                     <div class="method-item">
                     <h3 id="method_findKey">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Domain/Service/Zone/DnssecKeyService.php#L61">at line 61</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Domain/Service/Zone/DnssecKeyService.php#L64">at line 64</a></div>
         <code>                    <a href="../../../../Poweradmin/Domain/Service/Zone/DnssecKeyResult.html"><abbr title="Poweradmin\Domain\Service\Zone\DnssecKeyResult">DnssecKeyResult</abbr></a>
     <strong>findKey</strong>(string $zoneName, int $keyId)
         </code>
@@ -383,7 +388,7 @@ algorithm must be one offered for new keys.</p></p>                </div>
             </div>
                     <div class="method-item">
                     <h3 id="method_validateNewKey">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Domain/Service/Zone/DnssecKeyService.php#L78">at line 78</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Domain/Service/Zone/DnssecKeyService.php#L81">at line 81</a></div>
         <code>                    <a href="../../../../Poweradmin/Domain/Service/Zone/DnssecKeyResult.html"><abbr title="Poweradmin\Domain\Service\Zone\DnssecKeyResult">DnssecKeyResult</abbr></a>|null
     <strong>validateNewKey</strong>(string $type, string $algorithm, int|null $bits, <a href="../../../../Poweradmin/Domain/Model/PdnsCapabilities.html"><abbr title="Poweradmin\Domain\Model\PdnsCapabilities">PdnsCapabilities</abbr></a>|null $capabilities)
         </code>
@@ -441,7 +446,7 @@ algorithm must be one offered for new keys.</p></p>                </div>
             </div>
                     <div class="method-item">
                     <h3 id="method_addKey">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Domain/Service/Zone/DnssecKeyService.php#L97">at line 97</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Domain/Service/Zone/DnssecKeyService.php#L100">at line 100</a></div>
         <code>                    <a href="../../../../Poweradmin/Domain/Service/Zone/DnssecKeyResult.html"><abbr title="Poweradmin\Domain\Service\Zone\DnssecKeyResult">DnssecKeyResult</abbr></a>
     <strong>addKey</strong>(int $zoneId, string $zoneName, string $type, string $algorithm, int $bits, bool $active, <a href="../../../../Poweradmin/Domain/Model/PdnsCapabilities.html"><abbr title="Poweradmin\Domain\Model\PdnsCapabilities">PdnsCapabilities</abbr></a>|null $capabilities)
         </code>
@@ -515,7 +520,7 @@ algorithm must be one offered for new keys.</p></p>                </div>
             </div>
                     <div class="method-item">
                     <h3 id="method_isIscPrivateKey">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Domain/Service/Zone/DnssecKeyService.php#L131">at line 131</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Domain/Service/Zone/DnssecKeyService.php#L138">at line 138</a></div>
         <code>        static            bool
     <strong>isIscPrivateKey</strong>(string $privateKey)
         </code>
@@ -560,7 +565,7 @@ PowerDNS. PEM keys are refused: the PowerDNS HTTP API does not take them.</p></p
             </div>
                     <div class="method-item">
                     <h3 id="method_importKey">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Domain/Service/Zone/DnssecKeyService.php#L152">at line 152</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Domain/Service/Zone/DnssecKeyService.php#L159">at line 159</a></div>
         <code>                    <a href="../../../../Poweradmin/Domain/Service/Zone/DnssecKeyResult.html"><abbr title="Poweradmin\Domain\Service\Zone\DnssecKeyResult">DnssecKeyResult</abbr></a>
     <strong>importKey</strong>(int $zoneId, string $zoneName, string $type, string $privateKey, bool $active, <a href="../../../../Poweradmin/Domain/Model/PdnsCapabilities.html"><abbr title="Poweradmin\Domain\Model\PdnsCapabilities">PdnsCapabilities</abbr></a>|null $capabilities = null)
         </code>
@@ -631,7 +636,7 @@ or part of the result.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_setKeyActive">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Domain/Service/Zone/DnssecKeyService.php#L197">at line 197</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Domain/Service/Zone/DnssecKeyService.php#L207">at line 207</a></div>
         <code>                    <a href="../../../../Poweradmin/Domain/Service/Zone/DnssecKeyResult.html"><abbr title="Poweradmin\Domain\Service\Zone\DnssecKeyResult">DnssecKeyResult</abbr></a>
     <strong>setKeyActive</strong>(int $zoneId, string $zoneName, int $keyId, bool $active)
         </code>
@@ -690,7 +695,7 @@ or part of the result.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_toggleKey">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Domain/Service/Zone/DnssecKeyService.php#L205">at line 205</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Domain/Service/Zone/DnssecKeyService.php#L215">at line 215</a></div>
         <code>                    <a href="../../../../Poweradmin/Domain/Service/Zone/DnssecKeyResult.html"><abbr title="Poweradmin\Domain\Service\Zone\DnssecKeyResult">DnssecKeyResult</abbr></a>
     <strong>toggleKey</strong>(int $zoneId, string $zoneName, int $keyId)
         </code>
@@ -743,7 +748,7 @@ or part of the result.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_removeKey">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Domain/Service/Zone/DnssecKeyService.php#L210">at line 210</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Domain/Service/Zone/DnssecKeyService.php#L220">at line 220</a></div>
         <code>                    <a href="../../../../Poweradmin/Domain/Service/Zone/DnssecKeyResult.html"><abbr title="Poweradmin\Domain\Service\Zone\DnssecKeyResult">DnssecKeyResult</abbr></a>
     <strong>removeKey</strong>(int $zoneId, string $zoneName, int $keyId)
         </code>
@@ -799,7 +804,7 @@ or part of the result.</p></p>
 
     
 </div><div id="footer">
-        Generated by <a href="https://github.com/code-lts/doctum">Doctum, a API Documentation generator and fork of Sami</a>.            <br/>Poweradmin 4.6.0, master branch, <a href="https://github.com/poweradmin/poweradmin/commit/4ade005" rel="noreferrer" target="_blank">commit 4ade005,</a> built 2026-11-29 08:31 UTC.</div></div>
+        Generated by <a href="https://github.com/code-lts/doctum">Doctum, a API Documentation generator and fork of Sami</a>.            <br/>Poweradmin 4.6.0, master branch, <a href="https://github.com/poweradmin/poweradmin/commit/eb8ff99" rel="noreferrer" target="_blank">commit eb8ff99,</a> built 2026-11-29 09:23 UTC.</div></div>
     </div>
     </body>
 
