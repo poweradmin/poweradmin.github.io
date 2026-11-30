@@ -2867,6 +2867,11 @@
                                         "description": "Whether the user should use LDAP authentication. Must be explicitly included when setting to false - omitting leaves the current value unchanged.",
                                         "type": "boolean",
                                         "example": false
+                                    },
+                                    "current_password": {
+                                        "description": "The caller's current password. Required when an API key changes its own password, email or username; Basic auth and other users' accounts do not need it.",
+                                        "type": "string",
+                                        "format": "password"
                                     }
                                 },
                                 "type": "object"
@@ -2937,7 +2942,7 @@
                         }
                     },
                     "403": {
-                        "description": "Forbidden - no permission to edit this user, or max_zones was supplied without user_is_ueberuser",
+                        "description": "Forbidden - no permission to edit this user, max_zones was supplied without user_is_ueberuser, or current_password is missing or wrong when an API key changes its own password, email or username",
                         "content": {
                             "application/json": {
                                 "schema": {
@@ -3765,7 +3770,7 @@
                         "description": "Forbidden"
                     },
                     "404": {
-                        "description": "Zone not found"
+                        "description": "Zone not found, or not visible to the caller"
                     },
                     "501": {
                         "description": "DNSSEC management requires the PowerDNS API"
@@ -3854,10 +3859,10 @@
                         "description": "Forbidden"
                     },
                     "404": {
-                        "description": "Zone not found"
+                        "description": "Zone not found, or not visible to the caller"
                     },
                     "409": {
-                        "description": "Zone is presigned; DNSSEC is managed at the primary server"
+                        "description": "Zone is presigned, or is a Secondary or Consumer zone; DNSSEC is managed at the primary server"
                     },
                     "500": {
                         "description": "Failed to update DNSSEC status"
@@ -3932,7 +3937,7 @@
                         "description": "Forbidden"
                     },
                     "404": {
-                        "description": "Zone not found"
+                        "description": "Zone not found, or not visible to the caller"
                     },
                     "501": {
                         "description": "DNSSEC key management requires the PowerDNS API"
@@ -4041,10 +4046,10 @@
                         "description": "Forbidden"
                     },
                     "404": {
-                        "description": "Zone not found"
+                        "description": "Zone not found, or not visible to the caller"
                     },
                     "409": {
-                        "description": "Zone is presigned; DNSSEC is managed at the primary server"
+                        "description": "Zone is presigned, or is a Secondary or Consumer zone; DNSSEC is managed at the primary server"
                     },
                     "500": {
                         "description": "Failed to add DNSSEC key"
@@ -4125,7 +4130,7 @@
                         "description": "Forbidden"
                     },
                     "404": {
-                        "description": "Zone or key not found"
+                        "description": "Zone not found, not visible to the caller, or key not found"
                     },
                     "501": {
                         "description": "DNSSEC key management requires the PowerDNS API"
@@ -4201,7 +4206,7 @@
                         "description": "Forbidden"
                     },
                     "404": {
-                        "description": "Zone or key not found"
+                        "description": "Zone not found, not visible to the caller, or key not found"
                     },
                     "409": {
                         "description": "Zone is presigned; DNSSEC is managed at the primary server"
@@ -4305,10 +4310,10 @@
                         "description": "Forbidden"
                     },
                     "404": {
-                        "description": "Zone or key not found"
+                        "description": "Zone not found, not visible to the caller, or key not found"
                     },
                     "409": {
-                        "description": "Zone is presigned; DNSSEC is managed at the primary server"
+                        "description": "Zone is presigned, or is a Secondary or Consumer zone; DNSSEC is managed at the primary server"
                     },
                     "500": {
                         "description": "Failed to update DNSSEC key"
@@ -4418,10 +4423,10 @@
                         "description": "Forbidden"
                     },
                     "404": {
-                        "description": "Zone not found"
+                        "description": "Zone not found, or not visible to the caller"
                     },
                     "409": {
-                        "description": "Zone is presigned; DNSSEC is managed at the primary server"
+                        "description": "Zone is presigned, or is a Secondary or Consumer zone; DNSSEC is managed at the primary server"
                     },
                     "500": {
                         "description": "Failed to import DNSSEC key"
@@ -4483,6 +4488,9 @@
                             }
                         }
                     },
+                    "400": {
+                        "description": "DNSSEC is not enabled on the server"
+                    },
                     "401": {
                         "description": "Unauthorized"
                     },
@@ -4490,7 +4498,7 @@
                         "description": "Forbidden"
                     },
                     "404": {
-                        "description": "Zone not found"
+                        "description": "Zone not found, or not visible to the caller"
                     },
                     "409": {
                         "description": "Zone is not DNSSEC signed, is presigned or is a secondary zone"
@@ -4589,7 +4597,7 @@
                         "description": "Forbidden"
                     },
                     "404": {
-                        "description": "Zone not found"
+                        "description": "Zone not found, or not visible to the caller"
                     }
                 },
                 "security": [
@@ -4626,7 +4634,9 @@
                         "description": "Metadata kind (e.g., ALLOW-AXFR-FROM)",
                         "required": true,
                         "schema": {
-                            "type": "string"
+                            "type": "string",
+                            "pattern": "^[A-Za-z0-9_-]+$",
+                            "maxLength": 32
                         }
                     }
                 ],
@@ -4677,7 +4687,7 @@
                         "description": "Forbidden"
                     },
                     "404": {
-                        "description": "Zone or metadata kind not found"
+                        "description": "Zone not found, not visible to the caller, or metadata kind not found"
                     }
                 },
                 "security": [
@@ -4712,7 +4722,9 @@
                         "description": "Metadata kind (e.g., ALLOW-AXFR-FROM)",
                         "required": true,
                         "schema": {
-                            "type": "string"
+                            "type": "string",
+                            "pattern": "^[A-Za-z0-9_-]+$",
+                            "maxLength": 32
                         }
                     }
                 ],
@@ -4773,7 +4785,7 @@
                         "description": "Forbidden or read-only metadata kind"
                     },
                     "404": {
-                        "description": "Zone not found"
+                        "description": "Zone not found, or not visible to the caller"
                     },
                     "422": {
                         "description": "Value outside the kind vocabulary, missing companion kind, or custom kind without the X- prefix"
@@ -4811,7 +4823,9 @@
                         "description": "Metadata kind (e.g., ALLOW-AXFR-FROM)",
                         "required": true,
                         "schema": {
-                            "type": "string"
+                            "type": "string",
+                            "pattern": "^[A-Za-z0-9_-]+$",
+                            "maxLength": 32
                         }
                     }
                 ],
@@ -4850,7 +4864,7 @@
                         "description": "Forbidden or read-only metadata kind"
                     },
                     "404": {
-                        "description": "Zone not found"
+                        "description": "Zone not found, or not visible to the caller"
                     },
                     "422": {
                         "description": "Another kind still depends on this one"
@@ -4938,7 +4952,7 @@
                         "description": "Forbidden"
                     },
                     "404": {
-                        "description": "Zone not found"
+                        "description": "Zone not found, or not visible to the caller"
                     }
                 },
                 "security": [
@@ -5076,7 +5090,7 @@
                         "description": "Forbidden"
                     },
                     "404": {
-                        "description": "Zone not found"
+                        "description": "Zone not found, or not visible to the caller"
                     },
                     "409": {
                         "description": "User is already an owner of this zone or has reached their zone limit (single mode only), or the zone ID is shared with another zone"
@@ -5152,7 +5166,7 @@
                         "description": "Forbidden"
                     },
                     "404": {
-                        "description": "Zone or owner not found"
+                        "description": "Zone not found, not visible to the caller, or owner not found"
                     }
                 },
                 "security": [
@@ -6478,7 +6492,7 @@
                         "description": "Forbidden"
                     },
                     "404": {
-                        "description": "Zone or record not found, or change approval is not enabled"
+                        "description": "Zone not found or not visible to the caller, record not found, or change approval is not enabled"
                     },
                     "409": {
                         "description": "A record with this hostname, type, and content already exists"
@@ -7016,7 +7030,7 @@
                         }
                     },
                     "404": {
-                        "description": "Zone not found"
+                        "description": "Zone not found, or not visible to the caller"
                     }
                 },
                 "security": [
@@ -7195,7 +7209,7 @@
                         }
                     },
                     "404": {
-                        "description": "Zone not found",
+                        "description": "Zone not found, or not visible to the caller",
                         "content": {
                             "application/json": {
                                 "schema": {
@@ -7251,7 +7265,7 @@
                         "description": "Zone deleted successfully"
                     },
                     "404": {
-                        "description": "Zone not found",
+                        "description": "Zone not found, or not visible to the caller",
                         "content": {
                             "application/json": {
                                 "schema": {
@@ -7554,6 +7568,9 @@
                     }
                 },
                 "responses": {
+                    "400": {
+                        "description": "Invalid request, or more records than api.bulk_max_operations"
+                    },
                     "422": {
                         "description": "PowerDNS refused the write in API backend mode; the message carries its reason"
                     },
@@ -7703,6 +7720,9 @@
                     }
                 },
                 "responses": {
+                    "400": {
+                        "description": "Invalid request, or more records than api.bulk_max_operations"
+                    },
                     "422": {
                         "description": "PowerDNS refused the write in API backend mode; the message carries its reason"
                     },
@@ -7852,6 +7872,9 @@
                     }
                 },
                 "responses": {
+                    "400": {
+                        "description": "Invalid request, or more records than api.bulk_max_operations"
+                    },
                     "422": {
                         "description": "PowerDNS refused the write in API backend mode; the message carries its reason"
                     },
@@ -8042,7 +8065,7 @@
                         }
                     },
                     "404": {
-                        "description": "RRSet not found"
+                        "description": "Zone not visible to the caller, or RRSet not found"
                     }
                 },
                 "security": [
@@ -8100,7 +8123,7 @@
                         "description": "Unknown record type"
                     },
                     "404": {
-                        "description": "RRSet not found"
+                        "description": "Zone not visible to the caller, or RRSet not found"
                     },
                     "422": {
                         "description": "PowerDNS refused the write in API backend mode; the message carries its reason"
@@ -8720,7 +8743,7 @@
                         }
                     },
                     "404": {
-                        "description": "Zone not found",
+                        "description": "Zone not found, or not visible to the caller",
                         "content": {
                             "application/json": {
                                 "schema": {
@@ -8886,7 +8909,7 @@
                         }
                     },
                     "404": {
-                        "description": "Record not found"
+                        "description": "Zone not visible to the caller, or record not found"
                     }
                 },
                 "security": [
@@ -9063,7 +9086,7 @@
                         }
                     },
                     "404": {
-                        "description": "Record not found",
+                        "description": "Zone not visible to the caller, or record not found",
                         "content": {
                             "application/json": {
                                 "schema": {
@@ -9153,7 +9176,7 @@
                         "description": "Record deleted successfully"
                     },
                     "404": {
-                        "description": "Record not found",
+                        "description": "Zone not visible to the caller, or record not found",
                         "content": {
                             "application/json": {
                                 "schema": {
@@ -9434,6 +9457,13 @@
                 "type": "apiKey",
                 "name": "X-API-Key",
                 "in": "header"
+            },
+            "apiKeyQuery": {
+                "type": "apiKey",
+                "description": "Deprecated since 4.6.0: the key is written to web server and proxy access logs. Send it in the X-API-Key header instead.",
+                "name": "api_key",
+                "in": "query",
+                "x-deprecated": true
             }
         }
     },
