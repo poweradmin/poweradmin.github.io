@@ -2889,6 +2889,67 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#restricting-access-by-ip-or-country" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Restricting Access by IP or Country
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Restricting Access by IP or Country">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#nginx" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        nginx
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#apache" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Apache
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cloudflare" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cloudflare
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#country-databases" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Country Databases
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#example-configuration" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -7638,6 +7699,67 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#restricting-access-by-ip-or-country" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Restricting Access by IP or Country
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Restricting Access by IP or Country">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#nginx" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        nginx
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#apache" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Apache
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cloudflare" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cloudflare
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#country-databases" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Country Databases
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#example-configuration" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -7829,54 +7951,142 @@
 <p>MFA failures are tracked separately from password failures, so a wrong code never blocks a later password login, and a fresh password login does not reset the MFA counter. Setting either value to <code>0</code> is treated as <code>1</code> rather than as "unlimited"; to remove the limit entirely, disable MFA.</p>
 <p>From 4.5.2 and 4.6.0 the same limit applies to the code asked for when a user disables MFA or regenerates recovery codes on the <strong>Account</strong> page. Those attempts have their own counter, so wrong codes there do not lock the user out of signing in.</p>
 <h2 id="ip-address-management">IP Address Management<a class="headerlink" href="#ip-address-management" title="Permanent link">&para;</a></h2>
-<p>These lists only affect the account lockout. They are not an access control for the application: they do not restrict pages, established sessions, API keys, dynamic DNS, OIDC or SAML sign-in. Use the web server or a firewall to restrict who can reach Poweradmin.</p>
+<p>These lists only affect the account lockout. They are not an access control for the application: they do not restrict pages, established sessions, API keys, dynamic DNS, OIDC or SAML sign-in. Use the web server or a firewall to restrict who can reach Poweradmin, see <a href="#restricting-access-by-ip-or-country">Restricting Access by IP or Country</a>.</p>
 <ul>
 <li><strong>whitelist_ip_addresses</strong>: IP addresses that are never locked out after failed password logins. It does not exempt the second factor. Takes priority over blacklist. Supports IPs, CIDRs, and wildcards. Default: <code>[]</code></li>
 <li><strong>blacklist_ip_addresses</strong>: IP addresses whose password and second-factor login attempts are always refused as locked. Supports IPs, CIDRs, and wildcards. Default: <code>[]</code>. For the password stage the blacklist is only checked when <code>enable_lockout</code> is <code>true</code>, so with lockout off (the default) it has no effect there. The second-factor check does not depend on <code>enable_lockout</code>.</li>
 </ul>
+<h2 id="restricting-access-by-ip-or-country">Restricting Access by IP or Country<a class="headerlink" href="#restricting-access-by-ip-or-country" title="Permanent link">&para;</a></h2>
+<p>Poweradmin has no built-in access control by address or country. Set it up on the web server, reverse proxy or CDN in front of Poweradmin. The examples below allow the web interface only from listed networks or countries, and leave the API and dynamic DNS paths open for automation clients that call from elsewhere. Remove those exemptions if your clients also come from the allowed networks.</p>
+<p>Private and loopback addresses have no country, so allow them by IP. If a proxy sits in front of Poweradmin, list it in <code>security.trusted_proxies</code> so logs and the lockout see the real client address.</p>
+<p>The examples match the original request line, not the rewritten one, because Poweradmin routes every page through <code>index.php</code> and a rule on the rewritten path would block or allow everything. If Poweradmin runs under a subdirectory, add it to the exempt paths (<code>/poweradmin/api/</code> instead of <code>/api/</code>).</p>
+<h3 id="nginx">nginx<a class="headerlink" href="#nginx" title="Permanent link">&para;</a></h3>
+<p>IP ranges only:</p>
+<div class="language-nginx highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1"># http {} context</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="k">geo</span><span class="w"> </span><span class="nv">$poweradmin_ip_allowed</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">    </span><span class="kn">default</span><span class="w">        </span><span class="mi">0</span><span class="p">;</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">    </span><span class="kn">127.0.0.0/8</span><span class="w">    </span><span class="mi">1</span><span class="p">;</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="w">    </span><span class="kn">10.0.0.0/8</span><span class="w">     </span><span class="mi">1</span><span class="p">;</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="w">    </span><span class="kn">192.168.0.0/16</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="w">    </span><span class="kn">203.0.113.0/24</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w">   </span><span class="c1"># office</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="p">}</span>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="k">map</span><span class="w"> </span><span class="nv">$request_uri</span><span class="w"> </span><span class="nv">$poweradmin_exempt</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="w">    </span><span class="kn">default</span><span class="w">                   </span><span class="mi">0</span><span class="p">;</span>
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="w">    </span><span class="kn">~^/api/</span><span class="w">                   </span><span class="mi">1</span><span class="p">;</span>
+<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a><span class="w">    </span><span class="kn">~^/dynamic_update\.php</span><span class="w">    </span><span class="mi">1</span><span class="p">;</span>
+<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a><span class="w">    </span><span class="kn">~^/nic/update</span><span class="w">             </span><span class="mi">1</span><span class="p">;</span>
+<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a><span class="p">}</span>
+<a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a>
+<a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a><span class="k">map</span><span class="w"> </span><span class="s">"</span><span class="nv">$poweradmin_ip_allowed$poweradmin_exempt"</span><span class="w"> </span><span class="nv">$poweradmin_block</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a><span class="w">    </span><span class="kn">default</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a><span class="w">    </span><span class="kn">~1</span><span class="w">      </span><span class="mi">0</span><span class="p">;</span>
+<a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a><span class="p">}</span>
+<a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a>
+<a id="__codelineno-2-22" name="__codelineno-2-22" href="#__codelineno-2-22"></a><span class="c1"># server {} context</span>
+<a id="__codelineno-2-23" name="__codelineno-2-23" href="#__codelineno-2-23"></a><span class="k">if</span><span class="w"> </span><span class="s">(</span><span class="nv">$poweradmin_block</span><span class="s">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-2-24" name="__codelineno-2-24" href="#__codelineno-2-24"></a><span class="w">    </span><span class="kn">return</span><span class="w"> </span><span class="mi">403</span><span class="p">;</span>
+<a id="__codelineno-2-25" name="__codelineno-2-25" href="#__codelineno-2-25"></a><span class="p">}</span>
+</code></pre></div>
+<p>Countries, with the <a href="https://github.com/leev/ngx_http_geoip2_module">ngx_http_geoip2_module</a> and a country database (see <a href="#country-databases">Country Databases</a>):</p>
+<div class="language-nginx highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="c1"># http {} context, together with the geo and $poweradmin_exempt blocks above</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="k">geoip2</span><span class="w"> </span><span class="s">/usr/share/GeoIP/GeoLite2-Country.mmdb</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">    </span><span class="kn">$geoip2_country_code</span><span class="w"> </span><span class="s">country</span><span class="w"> </span><span class="s">iso_code</span><span class="p">;</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="p">}</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="k">map</span><span class="w"> </span><span class="nv">$geoip2_country_code</span><span class="w"> </span><span class="nv">$poweradmin_country_allowed</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="w">    </span><span class="kn">default</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="w">    </span><span class="kn">LT</span><span class="w">      </span><span class="mi">1</span><span class="p">;</span>
+<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="w">    </span><span class="kn">DE</span><span class="w">      </span><span class="mi">1</span><span class="p">;</span>
+<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="p">}</span>
+<a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a>
+<a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a><span class="k">map</span><span class="w"> </span><span class="s">"</span><span class="nv">$poweradmin_ip_allowed$poweradmin_country_allowed$poweradmin_exempt"</span><span class="w"> </span><span class="nv">$poweradmin_block</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a><span class="w">    </span><span class="kn">default</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a><span class="w">    </span><span class="kn">~1</span><span class="w">      </span><span class="mi">0</span><span class="p">;</span>
+<a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a><span class="p">}</span>
+</code></pre></div>
+<h3 id="apache">Apache<a class="headerlink" href="#apache" title="Permanent link">&para;</a></h3>
+<p>IP ranges only, in the virtual host:</p>
+<div class="language-apache highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nt">&lt;Location</span><span class="w"> </span><span class="s">"/"</span><span class="nt">&gt;</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">    </span><span class="nt">&lt;RequireAny&gt;</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">        </span><span class="nb">Require</span><span class="w"> </span>ip<span class="w"> </span><span class="m">127.0.0.0/8</span><span class="w"> </span><span class="m">10.0.0.0/8</span><span class="w"> </span><span class="m">192.168.0.0/16</span><span class="w"> </span><span class="m">203.0.113.0/24</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="w">        </span><span class="nb">Require</span><span class="w"> </span>expr<span class="w"> </span><span class="s2">"%{THE_REQUEST} =~ m#^\S+ /(api/|dynamic_update\.php|nic/update)#"</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="w">    </span><span class="nt">&lt;/RequireAny&gt;</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="nt">&lt;/Location&gt;</span>
+</code></pre></div>
+<p>Countries, with <a href="https://github.com/maxmind/mod_maxminddb">mod_maxminddb</a>:</p>
+<div class="language-apache highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="nb">MaxMindDBEnable</span><span class="w"> </span><span class="k">On</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="nb">MaxMindDBFile</span><span class="w"> </span>COUNTRY_DB<span class="w"> </span><span class="sx">/usr/share/GeoIP/GeoLite2-Country.mmdb</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="nb">MaxMindDBEnv</span><span class="w"> </span>MM_COUNTRY_CODE<span class="w"> </span>COUNTRY_DB/country/iso_code
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="nb">SetEnvIf</span><span class="w"> </span>MM_COUNTRY_CODE<span class="w"> </span>^(LT|DE)$<span class="w"> </span>PoweradminCountryAllowed
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="nt">&lt;Location</span><span class="w"> </span><span class="s">"/"</span><span class="nt">&gt;</span>
+<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="w">    </span><span class="nt">&lt;RequireAny&gt;</span>
+<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="w">        </span><span class="nb">Require</span><span class="w"> </span>ip<span class="w"> </span><span class="m">127.0.0.0/8</span><span class="w"> </span><span class="m">10.0.0.0/8</span><span class="w"> </span><span class="m">192.168.0.0/16</span>
+<a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a><span class="w">        </span><span class="nb">Require</span><span class="w"> </span>env<span class="w"> </span>PoweradminCountryAllowed
+<a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a><span class="w">        </span><span class="nb">Require</span><span class="w"> </span>expr<span class="w"> </span><span class="s2">"%{THE_REQUEST} =~ m#^\S+ /(api/|dynamic_update\.php|nic/update)#"</span>
+<a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a><span class="w">    </span><span class="nt">&lt;/RequireAny&gt;</span>
+<a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a><span class="nt">&lt;/Location&gt;</span>
+</code></pre></div>
+<h3 id="cloudflare">Cloudflare<a class="headerlink" href="#cloudflare" title="Permanent link">&para;</a></h3>
+<p>Add a WAF custom rule with the action <strong>Block</strong>:</p>
+<div class="language-text highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>(not ip.src.country in {"LT" "DE"}
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a> and not starts_with(http.request.uri.path, "/api/")
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a> and http.request.uri.path ne "/dynamic_update.php"
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a> and http.request.uri.path ne "/nic/update")
+</code></pre></div>
+<p>The rule only helps if the origin accepts traffic from Cloudflare alone. Otherwise a client can reach the server directly and skip it.</p>
+<h3 id="country-databases">Country Databases<a class="headerlink" href="#country-databases" title="Permanent link">&para;</a></h3>
+<p>The nginx and Apache modules read a local MaxMind-format (<code>.mmdb</code>) country database. Free options:</p>
+<ul>
+<li><a href="https://dev.maxmind.com/geoip/geolite2-free-geolocation-data">MaxMind GeoLite2 Country</a>: free account and licence key, updated with <a href="https://github.com/maxmind/geoipupdate">geoipupdate</a></li>
+<li><a href="https://db-ip.com/db/download/ip-to-country-lite">DB-IP IP to Country Lite</a>: CC BY 4.0, no account, monthly download</li>
+<li><a href="https://ipinfo.io/lite">IPinfo Lite</a>: free token, daily updates</li>
+</ul>
+<p>Country data goes out of date as address blocks change hands, so schedule updates (a cron job or the <code>geoipupdate</code> container) and reload the web server afterwards.</p>
 <h2 id="example-configuration">Example Configuration<a class="headerlink" href="#example-configuration" title="Permanent link">&para;</a></h2>
-<div class="language-php highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="x">return [</span>
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="x">    'security' =&gt; [</span>
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="x">        'session_key' =&gt; 'random_secure_string_here',</span>
-<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="x">        'password_encryption' =&gt; 'bcrypt',</span>
-<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="x">        'password_cost' =&gt; 12,</span>
-<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="x">        'login_token_validation' =&gt; true,</span>
-<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="x">        'global_token_validation' =&gt; true,</span>
-<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="x">        'trusted_proxies' =&gt; ['203.0.113.10', '2001:db8::/32'],</span>
-<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="x">        'account_lockout' =&gt; [</span>
-<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="x">            'enable_lockout' =&gt; true,</span>
-<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="x">            'lockout_attempts' =&gt; 3,</span>
-<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="x">            'lockout_duration' =&gt; 30,</span>
-<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a><span class="x">            'track_ip_address' =&gt; true,</span>
-<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a><span class="x">            'clear_attempts_on_success' =&gt; true,</span>
-<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a><span class="x">            'whitelist_ip_addresses' =&gt; ['192.168.1.0/24', '10.0.0.*'],</span>
-<a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a><span class="x">            'blacklist_ip_addresses' =&gt; ['1.2.3.4', '5.6.7.0/24'],</span>
-<a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a><span class="x">        ],</span>
-<a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a><span class="x">        'mfa' =&gt; [</span>
-<a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a><span class="x">            'enabled' =&gt; true,</span>
-<a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a><span class="x">            'app_enabled' =&gt; true,</span>
-<a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a><span class="x">            'email_enabled' =&gt; true,</span>
-<a id="__codelineno-2-22" name="__codelineno-2-22" href="#__codelineno-2-22"></a><span class="x">            'recovery_codes' =&gt; 8,</span>
-<a id="__codelineno-2-23" name="__codelineno-2-23" href="#__codelineno-2-23"></a><span class="x">            'recovery_code_length' =&gt; 10,</span>
-<a id="__codelineno-2-24" name="__codelineno-2-24" href="#__codelineno-2-24"></a><span class="x">            'max_verify_attempts' =&gt; 5,</span>
-<a id="__codelineno-2-25" name="__codelineno-2-25" href="#__codelineno-2-25"></a><span class="x">            'verify_lockout_duration' =&gt; 15,</span>
-<a id="__codelineno-2-26" name="__codelineno-2-26" href="#__codelineno-2-26"></a><span class="x">        ],</span>
-<a id="__codelineno-2-27" name="__codelineno-2-27" href="#__codelineno-2-27"></a><span class="x">        'password_reset' =&gt; [</span>
-<a id="__codelineno-2-28" name="__codelineno-2-28" href="#__codelineno-2-28"></a><span class="x">            'enabled' =&gt; true,</span>
-<a id="__codelineno-2-29" name="__codelineno-2-29" href="#__codelineno-2-29"></a><span class="x">            'token_lifetime' =&gt; 3600,</span>
-<a id="__codelineno-2-30" name="__codelineno-2-30" href="#__codelineno-2-30"></a><span class="x">            'rate_limit_attempts' =&gt; 5,</span>
-<a id="__codelineno-2-31" name="__codelineno-2-31" href="#__codelineno-2-31"></a><span class="x">            'rate_limit_window' =&gt; 3600,</span>
-<a id="__codelineno-2-32" name="__codelineno-2-32" href="#__codelineno-2-32"></a><span class="x">            'min_time_between_requests' =&gt; 60,</span>
-<a id="__codelineno-2-33" name="__codelineno-2-33" href="#__codelineno-2-33"></a><span class="x">        ],</span>
-<a id="__codelineno-2-34" name="__codelineno-2-34" href="#__codelineno-2-34"></a><span class="x">        'recaptcha' =&gt; [</span>
-<a id="__codelineno-2-35" name="__codelineno-2-35" href="#__codelineno-2-35"></a><span class="x">            'enabled' =&gt; true,</span>
-<a id="__codelineno-2-36" name="__codelineno-2-36" href="#__codelineno-2-36"></a><span class="x">            'site_key' =&gt; 'your_site_key_here',</span>
-<a id="__codelineno-2-37" name="__codelineno-2-37" href="#__codelineno-2-37"></a><span class="x">            'secret_key' =&gt; 'your_secret_key_here',</span>
-<a id="__codelineno-2-38" name="__codelineno-2-38" href="#__codelineno-2-38"></a><span class="x">            'version' =&gt; 'v3',</span>
-<a id="__codelineno-2-39" name="__codelineno-2-39" href="#__codelineno-2-39"></a><span class="x">            'v3_threshold' =&gt; 0.5,</span>
-<a id="__codelineno-2-40" name="__codelineno-2-40" href="#__codelineno-2-40"></a><span class="x">        ],</span>
-<a id="__codelineno-2-41" name="__codelineno-2-41" href="#__codelineno-2-41"></a><span class="x">    ],</span>
-<a id="__codelineno-2-42" name="__codelineno-2-42" href="#__codelineno-2-42"></a><span class="x">];</span>
+<div class="language-php highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="x">return [</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="x">    'security' =&gt; [</span>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="x">        'session_key' =&gt; 'random_secure_string_here',</span>
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="x">        'password_encryption' =&gt; 'bcrypt',</span>
+<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="x">        'password_cost' =&gt; 12,</span>
+<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="x">        'login_token_validation' =&gt; true,</span>
+<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="x">        'global_token_validation' =&gt; true,</span>
+<a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a><span class="x">        'trusted_proxies' =&gt; ['203.0.113.10', '2001:db8::/32'],</span>
+<a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a><span class="x">        'account_lockout' =&gt; [</span>
+<a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a><span class="x">            'enable_lockout' =&gt; true,</span>
+<a id="__codelineno-7-11" name="__codelineno-7-11" href="#__codelineno-7-11"></a><span class="x">            'lockout_attempts' =&gt; 3,</span>
+<a id="__codelineno-7-12" name="__codelineno-7-12" href="#__codelineno-7-12"></a><span class="x">            'lockout_duration' =&gt; 30,</span>
+<a id="__codelineno-7-13" name="__codelineno-7-13" href="#__codelineno-7-13"></a><span class="x">            'track_ip_address' =&gt; true,</span>
+<a id="__codelineno-7-14" name="__codelineno-7-14" href="#__codelineno-7-14"></a><span class="x">            'clear_attempts_on_success' =&gt; true,</span>
+<a id="__codelineno-7-15" name="__codelineno-7-15" href="#__codelineno-7-15"></a><span class="x">            'whitelist_ip_addresses' =&gt; ['192.168.1.0/24', '10.0.0.*'],</span>
+<a id="__codelineno-7-16" name="__codelineno-7-16" href="#__codelineno-7-16"></a><span class="x">            'blacklist_ip_addresses' =&gt; ['1.2.3.4', '5.6.7.0/24'],</span>
+<a id="__codelineno-7-17" name="__codelineno-7-17" href="#__codelineno-7-17"></a><span class="x">        ],</span>
+<a id="__codelineno-7-18" name="__codelineno-7-18" href="#__codelineno-7-18"></a><span class="x">        'mfa' =&gt; [</span>
+<a id="__codelineno-7-19" name="__codelineno-7-19" href="#__codelineno-7-19"></a><span class="x">            'enabled' =&gt; true,</span>
+<a id="__codelineno-7-20" name="__codelineno-7-20" href="#__codelineno-7-20"></a><span class="x">            'app_enabled' =&gt; true,</span>
+<a id="__codelineno-7-21" name="__codelineno-7-21" href="#__codelineno-7-21"></a><span class="x">            'email_enabled' =&gt; true,</span>
+<a id="__codelineno-7-22" name="__codelineno-7-22" href="#__codelineno-7-22"></a><span class="x">            'recovery_codes' =&gt; 8,</span>
+<a id="__codelineno-7-23" name="__codelineno-7-23" href="#__codelineno-7-23"></a><span class="x">            'recovery_code_length' =&gt; 10,</span>
+<a id="__codelineno-7-24" name="__codelineno-7-24" href="#__codelineno-7-24"></a><span class="x">            'max_verify_attempts' =&gt; 5,</span>
+<a id="__codelineno-7-25" name="__codelineno-7-25" href="#__codelineno-7-25"></a><span class="x">            'verify_lockout_duration' =&gt; 15,</span>
+<a id="__codelineno-7-26" name="__codelineno-7-26" href="#__codelineno-7-26"></a><span class="x">        ],</span>
+<a id="__codelineno-7-27" name="__codelineno-7-27" href="#__codelineno-7-27"></a><span class="x">        'password_reset' =&gt; [</span>
+<a id="__codelineno-7-28" name="__codelineno-7-28" href="#__codelineno-7-28"></a><span class="x">            'enabled' =&gt; true,</span>
+<a id="__codelineno-7-29" name="__codelineno-7-29" href="#__codelineno-7-29"></a><span class="x">            'token_lifetime' =&gt; 3600,</span>
+<a id="__codelineno-7-30" name="__codelineno-7-30" href="#__codelineno-7-30"></a><span class="x">            'rate_limit_attempts' =&gt; 5,</span>
+<a id="__codelineno-7-31" name="__codelineno-7-31" href="#__codelineno-7-31"></a><span class="x">            'rate_limit_window' =&gt; 3600,</span>
+<a id="__codelineno-7-32" name="__codelineno-7-32" href="#__codelineno-7-32"></a><span class="x">            'min_time_between_requests' =&gt; 60,</span>
+<a id="__codelineno-7-33" name="__codelineno-7-33" href="#__codelineno-7-33"></a><span class="x">        ],</span>
+<a id="__codelineno-7-34" name="__codelineno-7-34" href="#__codelineno-7-34"></a><span class="x">        'recaptcha' =&gt; [</span>
+<a id="__codelineno-7-35" name="__codelineno-7-35" href="#__codelineno-7-35"></a><span class="x">            'enabled' =&gt; true,</span>
+<a id="__codelineno-7-36" name="__codelineno-7-36" href="#__codelineno-7-36"></a><span class="x">            'site_key' =&gt; 'your_site_key_here',</span>
+<a id="__codelineno-7-37" name="__codelineno-7-37" href="#__codelineno-7-37"></a><span class="x">            'secret_key' =&gt; 'your_secret_key_here',</span>
+<a id="__codelineno-7-38" name="__codelineno-7-38" href="#__codelineno-7-38"></a><span class="x">            'version' =&gt; 'v3',</span>
+<a id="__codelineno-7-39" name="__codelineno-7-39" href="#__codelineno-7-39"></a><span class="x">            'v3_threshold' =&gt; 0.5,</span>
+<a id="__codelineno-7-40" name="__codelineno-7-40" href="#__codelineno-7-40"></a><span class="x">        ],</span>
+<a id="__codelineno-7-41" name="__codelineno-7-41" href="#__codelineno-7-41"></a><span class="x">    ],</span>
+<a id="__codelineno-7-42" name="__codelineno-7-42" href="#__codelineno-7-42"></a><span class="x">];</span>
 </code></pre></div>
 <h2 id="opt-in-hardening-v450">Opt-in Hardening (v4.5.0+)<a class="headerlink" href="#opt-in-hardening-v450" title="Permanent link">&para;</a></h2>
 <p>These settings tighten behaviour that earlier releases allowed. They are off by default so an upgrade changes
@@ -7907,15 +8117,15 @@ nothing; turn them on after checking the notes below.</p>
 </tr>
 </tbody>
 </table>
-<div class="language-php highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="x">return [</span>
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="x">    'security' =&gt; [</span>
-<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="x">        'protect_last_admin_on_edit' =&gt; true,</span>
-<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="x">        'strict_session_gates' =&gt; true,</span>
-<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="x">        'password_reset' =&gt; [</span>
-<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="x">            'single_use_claim' =&gt; true,</span>
-<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="x">        ],</span>
-<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="x">    ],</span>
-<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="x">];</span>
+<div class="language-php highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="x">return [</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="x">    'security' =&gt; [</span>
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="x">        'protect_last_admin_on_edit' =&gt; true,</span>
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="x">        'strict_session_gates' =&gt; true,</span>
+<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="x">        'password_reset' =&gt; [</span>
+<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a><span class="x">            'single_use_claim' =&gt; true,</span>
+<a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a><span class="x">        ],</span>
+<a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a><span class="x">    ],</span>
+<a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a><span class="x">];</span>
 </code></pre></div>
 <h2 id="security-best-practices">Security Best Practices<a class="headerlink" href="#security-best-practices" title="Permanent link">&para;</a></h2>
 <ol>
@@ -7923,7 +8133,7 @@ nothing; turn them on after checking the notes below.</p>
 <li>Use a strong password hashing algorithm (bcrypt or argon2id)</li>
 <li>Enable account lockout in production: <code>enable_lockout</code> is off by default, and <code>username_attempts</code> caps
    failures per account across addresses (see <a href="#account-lockout">Account Lockout</a>)</li>
-<li>Restrict admin access by IP at the web server or firewall. The lockout whitelist does not do this</li>
+<li>Restrict admin access by IP at the web server or firewall (see <a href="#restricting-access-by-ip-or-country">Restricting Access by IP or Country</a>). The lockout whitelist does not do this</li>
 <li>Enable both login and global token validation to prevent CSRF attacks</li>
 <li>Use HTTPS for all production deployments</li>
 <li>Regularly update Poweradmin to get the latest security fixes</li>
@@ -7954,11 +8164,11 @@ nothing; turn them on after checking the notes below.</p>
 <p>The reset token never appears in the application log: since 4.5.0 log lines carry a short fingerprint of it instead, so entries about the same link can still be matched.</p>
 <h3 id="interfaceapplication_url-is-required"><code>interface.application_url</code> is required<a class="headerlink" href="#interfaceapplication_url-is-required" title="Permanent link">&para;</a></h3>
 <p>When password reset is enabled, <code>interface.application_url</code> must be set to the full public URL of the Poweradmin install, e.g. <code>https://dns.example.com/poweradmin</code>. The reset link in the email is built from this value only - request headers such as <code>Host</code> are never used. If <code>application_url</code> is empty, the password-reset endpoint accepts requests but does not send mail and logs an error: <code>Password reset email NOT sent: interface.application_url must be configured to build a trustworthy reset link</code>. Because that failure is otherwise invisible to the user requesting the reset, from 4.2.6, 4.3.5, 4.4.1 and 4.5.0 superusers also see a warning on the dashboard whenever password reset is enabled and <code>application_url</code> is empty.</p>
-<div class="language-php highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="x">return [</span>
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="x">    'interface' =&gt; [</span>
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="x">        'application_url' =&gt; 'https://dns.example.com/poweradmin',</span>
-<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="x">    ],</span>
-<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="x">];</span>
+<div class="language-php highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="x">return [</span>
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="x">    'interface' =&gt; [</span>
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="x">        'application_url' =&gt; 'https://dns.example.com/poweradmin',</span>
+<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="x">    ],</span>
+<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="x">];</span>
 </code></pre></div>
 <p>The same setting is required for <a href="../oidc/#interfaceapplication_url-must-be-set">OIDC</a> and <a href="../saml/#interfaceapplication_url-must-be-set">SAML</a>, which refuse to build the provider-bound redirect and metadata URLs without it. Poweradmin never derives these from the request: the web server takes <code>SERVER_NAME</code> from the client <code>Host</code> header under the official Docker image and under Apache's default <code>UseCanonicalName Off</code>.</p>
 <h2 id="google-recaptcha">Google reCAPTCHA<a class="headerlink" href="#google-recaptcha" title="Permanent link">&para;</a></h2>
@@ -7976,15 +8186,15 @@ nothing; turn them on after checking the notes below.</p>
 <li>Create a new site and get your site key and secret key</li>
 <li>
 <p>Configure the keys in your settings:</p>
-<div class="language-php highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="x">'security' =&gt; [</span>
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="x">    'recaptcha' =&gt; [</span>
-<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="x">        'enabled' =&gt; true,</span>
-<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="x">        'site_key' =&gt; 'your_site_key_here',</span>
-<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="x">        'secret_key' =&gt; 'your_secret_key_here',</span>
-<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="x">        'version' =&gt; 'v3',</span>
-<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="x">        'v3_threshold' =&gt; 0.5,</span>
-<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="x">    ],</span>
-<a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a><span class="x">],</span>
+<div class="language-php highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="x">'security' =&gt; [</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="x">    'recaptcha' =&gt; [</span>
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="x">        'enabled' =&gt; true,</span>
+<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="x">        'site_key' =&gt; 'your_site_key_here',</span>
+<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="x">        'secret_key' =&gt; 'your_secret_key_here',</span>
+<a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a><span class="x">        'version' =&gt; 'v3',</span>
+<a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a><span class="x">        'v3_threshold' =&gt; 0.5,</span>
+<a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a><span class="x">    ],</span>
+<a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a><span class="x">],</span>
 </code></pre></div>
 </li>
 </ol>
