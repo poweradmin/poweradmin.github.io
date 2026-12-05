@@ -223,12 +223,33 @@
             </div>
                     <div class="row">
                 <div class="col-md-2 type">
-                    int
+                    int|null
                 </div>
                 <div class="col-md-8">
                     <a href="#method_countZoneRecords">countZoneRecords</a>(int $domainId)
         
                                             <p><p>Count non-ENT records in a zone.</p></p>                </div>
+                <div class="col-md-2"></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    bool
+                </div>
+                <div class="col-md-8">
+                    <a href="#method_zoneHasRecords">zoneHasRecords</a>(int $domainId)
+        
+                                            <p><p>Whether the zone holds any record, answered without downloading a large zone.</p></p>                </div>
+                <div class="col-md-2"></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    bool
+                </div>
+                <div class="col-md-8">
+                    <a href="#method_isZoneTooLarge">isZoneTooLarge</a>(int $domainId)
+        
+                                            <p><p>Whether this session's full read of the zone failed for size or time and the zone
+has not changed since, so loading its records is refused (API backend only).</p></p>                </div>
                 <div class="col-md-2"></div>
             </div>
                     <div class="row">
@@ -717,8 +738,8 @@ avoid a per-zone lookup and report dnssec as false</p></td>
             </div>
                     <div class="method-item">
                     <h3 id="method_countZoneRecords">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Domain/Port/ZoneReadBackendInterface.php#L127">at line 127</a></div>
-        <code>                    int
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Domain/Port/ZoneReadBackendInterface.php#L128">at line 128</a></div>
+        <code>                    int|null
     <strong>countZoneRecords</strong>(int $domainId)
         </code>
     </h3>
@@ -746,8 +767,96 @@ avoid a per-zone lookup and report dnssec as false</p></td>
 
                     <table class="table table-condensed">
         <tr>
-            <td>int</td>
-            <td><p>Record count</p></td>
+            <td>int|null</td>
+            <td><p>Record count, or null when the API backend cannot tell without
+downloading the whole zone</p></td>
+        </tr>
+    </table>
+
+            
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
+                    <h3 id="method_zoneHasRecords">
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Domain/Port/ZoneReadBackendInterface.php#L133">at line 133</a></div>
+        <code>                    bool
+    <strong>zoneHasRecords</strong>(int $domainId)
+        </code>
+    </h3>
+    <div class="details">    
+            
+    
+            
+
+        <div class="method-description">
+                            <p><p>Whether the zone holds any record, answered without downloading a large zone.</p></p>                        
+        </div>
+        <div class="tags">
+                            <h4>Parameters</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td>int</td>
+                <td>$domainId</td>
+                <td></td>
+            </tr>
+            </table>
+
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td>bool</td>
+            <td></td>
+        </tr>
+    </table>
+
+            
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
+                    <h3 id="method_isZoneTooLarge">
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Domain/Port/ZoneReadBackendInterface.php#L139">at line 139</a></div>
+        <code>                    bool
+    <strong>isZoneTooLarge</strong>(int $domainId)
+        </code>
+    </h3>
+    <div class="details">    
+            
+    
+            
+
+        <div class="method-description">
+                            <p><p>Whether this session's full read of the zone failed for size or time and the zone
+has not changed since, so loading its records is refused (API backend only).</p></p>                        
+        </div>
+        <div class="tags">
+                            <h4>Parameters</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td>int</td>
+                <td>$domainId</td>
+                <td></td>
+            </tr>
+            </table>
+
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td>bool</td>
+            <td></td>
         </tr>
     </table>
 
@@ -760,7 +869,7 @@ avoid a per-zone lookup and report dnssec as false</p></td>
             </div>
                     <div class="method-item">
                     <h3 id="method_getZoneStats">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Domain/Port/ZoneReadBackendInterface.php#L139">at line 139</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Domain/Port/ZoneReadBackendInterface.php#L151">at line 151</a></div>
         <code>                    array
     <strong>getZoneStats</strong>(bool $withDnssec = true)
         </code>
@@ -805,7 +914,7 @@ Record counts are not included - the PowerDNS zone list carries none.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_getZoneSoaHealth">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Domain/Port/ZoneReadBackendInterface.php#L154">at line 154</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Domain/Port/ZoneReadBackendInterface.php#L166">at line 166</a></div>
         <code>                    array|null
     <strong>getZoneSoaHealth</strong>(string $zoneName, string $kind)
         </code>
@@ -859,7 +968,7 @@ previously-cached state instead of overwriting it with an inferred default.</p><
 
     
 </div><div id="footer">
-        Generated by <a href="https://github.com/code-lts/doctum">Doctum, a API Documentation generator and fork of Sami</a>.            <br/>Poweradmin 4.6.0, master branch, <a href="https://github.com/poweradmin/poweradmin/commit/0a932bf" rel="noreferrer" target="_blank">commit 0a932bf,</a> built 2026-12-05 06:44 UTC.</div></div>
+        Generated by <a href="https://github.com/code-lts/doctum">Doctum, a API Documentation generator and fork of Sami</a>.            <br/>Poweradmin 4.6.0, master branch, <a href="https://github.com/poweradmin/poweradmin/commit/f5b1b09" rel="noreferrer" target="_blank">commit f5b1b09,</a> built 2026-12-05 08:19 UTC.</div></div>
     </div>
     </body>
 

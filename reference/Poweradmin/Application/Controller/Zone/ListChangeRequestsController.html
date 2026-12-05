@@ -480,6 +480,18 @@ to them; always empty on the SQL backend, which writes content as entered.</p></
             </div>
                     <div class="row">
                 <div class="col-md-2 type">
+                    bool
+                </div>
+                <div class="col-md-8">
+                    <a href="#method_apiEscapeRiskAtName">apiEscapeRiskAtName</a>(int $zoneId, string $name, string $type)
+        
+                                            <p><p>Whether the one RRset a save would rewrite holds a record PowerDNS Auth 5.1.x
+would alter; reads that RRset only.</p></p>                </div>
+                <div class="col-md-2"><small>from&nbsp;<a href="../../../../Poweradmin/Application/Controller/BaseController.html#method_apiEscapeRiskAtName">
+<abbr title="Poweradmin\Application\Controller\BaseController">BaseController</abbr></a></small></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
                     int
                 </div>
                 <div class="col-md-8">
@@ -1880,7 +1892,7 @@ capability (the is_api_backend template variable, the API error banner).</p></p>
                     <div class="method-item">
                     <h3 id="method_apiEscapeRiskRrsets">
         <div class="location">in <a href="../../../../Poweradmin/Application/Controller/BaseController.html#method_apiEscapeRiskRrsets">
-<abbr title="Poweradmin\Application\Controller\BaseController">BaseController</abbr></a> <a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Application/Controller/BaseController.php#L428">at line 428</a></div>
+<abbr title="Poweradmin\Application\Controller\BaseController">BaseController</abbr></a> <a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Application/Controller/BaseController.php#L430">at line 430</a></div>
         <code>            protected        array
     <strong>apiEscapeRiskRrsets</strong>(int $zoneId, string $zoneName)
         </code>
@@ -1892,7 +1904,8 @@ capability (the is_api_backend template variable, the API error banner).</p></p>
 
         <div class="method-description">
                             <p><p>RRsets of the zone that PowerDNS Auth 5.1.x would alter on the next API write
-to them; always empty on the SQL backend, which writes content as entered.</p></p>                        
+to them; always empty on the SQL backend, which writes content as entered.</p></p>                <p><p>Looks only at the zone body the request already holds, since downloading a
+large zone for a warning can cost PowerDNS gigabytes (#1812).</p></p>        
         </div>
         <div class="tags">
                             <h4>Parameters</h4>
@@ -1928,9 +1941,64 @@ to them; always empty on the SQL backend, which writes content as entered.</p></
 
             </div>
                     <div class="method-item">
+                    <h3 id="method_apiEscapeRiskAtName">
+        <div class="location">in <a href="../../../../Poweradmin/Application/Controller/BaseController.html#method_apiEscapeRiskAtName">
+<abbr title="Poweradmin\Application\Controller\BaseController">BaseController</abbr></a> <a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Application/Controller/BaseController.php#L443">at line 443</a></div>
+        <code>            protected        bool
+    <strong>apiEscapeRiskAtName</strong>(int $zoneId, string $name, string $type)
+        </code>
+    </h3>
+    <div class="details">    
+            
+    
+            
+
+        <div class="method-description">
+                            <p><p>Whether the one RRset a save would rewrite holds a record PowerDNS Auth 5.1.x
+would alter; reads that RRset only.</p></p>                        
+        </div>
+        <div class="tags">
+                            <h4>Parameters</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td>int</td>
+                <td>$zoneId</td>
+                <td></td>
+            </tr>
+                    <tr>
+                <td>string</td>
+                <td>$name</td>
+                <td></td>
+            </tr>
+                    <tr>
+                <td>string</td>
+                <td>$type</td>
+                <td></td>
+            </tr>
+            </table>
+
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td>bool</td>
+            <td></td>
+        </tr>
+    </table>
+
+            
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
                     <h3 id="method_resolveRowsPerPage">
         <div class="location">in <a href="../../../../Poweradmin/Application/Controller/BaseController.html#method_resolveRowsPerPage">
-<abbr title="Poweradmin\Application\Controller\BaseController">BaseController</abbr></a> <a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Application/Controller/BaseController.php#L441">at line 441</a></div>
+<abbr title="Poweradmin\Application\Controller\BaseController">BaseController</abbr></a> <a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Application/Controller/BaseController.php#L456">at line 456</a></div>
         <code>            protected        int
     <strong>resolveRowsPerPage</strong>(int $fallback = PaginationService::DEFAULT_ROWS_PER_PAGE)
         </code>
@@ -1975,7 +2043,7 @@ stored preference, then interface.rows_per_page with $fallback when unset.</p></
                     <div class="method-item">
                     <h3 id="method_presentPagination">
         <div class="location">in <a href="../../../../Poweradmin/Application/Controller/BaseController.html#method_presentPagination">
-<abbr title="Poweradmin\Application\Controller\BaseController">BaseController</abbr></a> <a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Application/Controller/BaseController.php#L459">at line 459</a></div>
+<abbr title="Poweradmin\Application\Controller\BaseController">BaseController</abbr></a> <a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Application/Controller/BaseController.php#L474">at line 474</a></div>
         <code>            protected        string
     <strong>presentPagination</strong>(int $totalItems, int $itemsPerPage, string $path, array $queryParams = [])
         </code>
@@ -2036,7 +2104,7 @@ key =&gt; value pairs appended urlencoded, in order, skipping absent and blank v
                     <div class="method-item">
                     <h3 id="method_paginationVariables">
         <div class="location">in <a href="../../../../Poweradmin/Application/Controller/BaseController.html#method_paginationVariables">
-<abbr title="Poweradmin\Application\Controller\BaseController">BaseController</abbr></a> <a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Application/Controller/BaseController.php#L470">at line 470</a></div>
+<abbr title="Poweradmin\Application\Controller\BaseController">BaseController</abbr></a> <a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Application/Controller/BaseController.php#L485">at line 485</a></div>
         <code>            protected        array
     <strong>paginationVariables</strong>(int $totalItems, int $itemsPerPage, string $path, array $queryParams = [])
         </code>
@@ -2096,7 +2164,7 @@ key =&gt; value pairs appended urlencoded, in order, skipping absent and blank v
                     <div class="method-item">
                     <h3 id="method_createZoneSortingService">
         <div class="location">in <a href="../../../../Poweradmin/Application/Controller/BaseController.html#method_createZoneSortingService">
-<abbr title="Poweradmin\Application\Controller\BaseController">BaseController</abbr></a> <a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Application/Controller/BaseController.php#L497">at line 497</a></div>
+<abbr title="Poweradmin\Application\Controller\BaseController">BaseController</abbr></a> <a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Application/Controller/BaseController.php#L512">at line 512</a></div>
         <code>            protected        <a href="../../../../Poweradmin/Application/Service/Zone/ZoneSortingService.html"><abbr title="Poweradmin\Application\Service\Zone\ZoneSortingService">ZoneSortingService</abbr></a>
     <strong>createZoneSortingService</strong>()
         </code>
@@ -2131,7 +2199,7 @@ key =&gt; value pairs appended urlencoded, in order, skipping absent and blank v
                     <div class="method-item">
                     <h3 id="method_hasPermission">
         <div class="location">in <a href="../../../../Poweradmin/Application/Controller/BaseController.html#method_hasPermission">
-<abbr title="Poweradmin\Application\Controller\BaseController">BaseController</abbr></a> <a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Application/Controller/BaseController.php#L505">at line 505</a></div>
+<abbr title="Poweradmin\Application\Controller\BaseController">BaseController</abbr></a> <a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Application/Controller/BaseController.php#L520">at line 520</a></div>
         <code>            protected        bool
     <strong>hasPermission</strong>(string $permission)
         </code>
@@ -2175,7 +2243,7 @@ key =&gt; value pairs appended urlencoded, in order, skipping absent and blank v
                     <div class="method-item">
                     <h3 id="method_getViewPermissionLevel">
         <div class="location">in <a href="../../../../Poweradmin/Application/Controller/BaseController.html#method_getViewPermissionLevel">
-<abbr title="Poweradmin\Application\Controller\BaseController">BaseController</abbr></a> <a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Application/Controller/BaseController.php#L514">at line 514</a></div>
+<abbr title="Poweradmin\Application\Controller\BaseController">BaseController</abbr></a> <a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Application/Controller/BaseController.php#L529">at line 529</a></div>
         <code>            protected        string
     <strong>getViewPermissionLevel</strong>()
         </code>
@@ -2209,7 +2277,7 @@ key =&gt; value pairs appended urlencoded, in order, skipping absent and blank v
                     <div class="method-item">
                     <h3 id="method_canViewZones">
         <div class="location">in <a href="../../../../Poweradmin/Application/Controller/BaseController.html#method_canViewZones">
-<abbr title="Poweradmin\Application\Controller\BaseController">BaseController</abbr></a> <a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Application/Controller/BaseController.php#L524">at line 524</a></div>
+<abbr title="Poweradmin\Application\Controller\BaseController">BaseController</abbr></a> <a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Application/Controller/BaseController.php#L539">at line 539</a></div>
         <code>            protected        bool
     <strong>canViewZones</strong>()
         </code>
@@ -2244,7 +2312,7 @@ so a zone lookup skipped on &quot;none&quot; still explains itself on the page.<
                     <div class="method-item">
                     <h3 id="method_isZoneOwner">
         <div class="location">in <a href="../../../../Poweradmin/Application/Controller/BaseController.html#method_isZoneOwner">
-<abbr title="Poweradmin\Application\Controller\BaseController">BaseController</abbr></a> <a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Application/Controller/BaseController.php#L537">at line 537</a></div>
+<abbr title="Poweradmin\Application\Controller\BaseController">BaseController</abbr></a> <a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Application/Controller/BaseController.php#L552">at line 552</a></div>
         <code>            protected        bool
     <strong>isZoneOwner</strong>(int $zoneId)
         </code>
@@ -2288,7 +2356,7 @@ so a zone lookup skipped on &quot;none&quot; still explains itself on the page.<
                     <div class="method-item">
                     <h3 id="method_requireZoneView">
         <div class="location">in <a href="../../../../Poweradmin/Application/Controller/BaseController.html#method_requireZoneView">
-<abbr title="Poweradmin\Application\Controller\BaseController">BaseController</abbr></a> <a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Application/Controller/BaseController.php#L546">at line 546</a></div>
+<abbr title="Poweradmin\Application\Controller\BaseController">BaseController</abbr></a> <a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Application/Controller/BaseController.php#L561">at line 561</a></div>
         <code>            protected        void
     <strong>requireZoneView</strong>(int $zoneId)
         </code>
@@ -2332,7 +2400,7 @@ so a zone lookup skipped on &quot;none&quot; still explains itself on the page.<
                     <div class="method-item">
                     <h3 id="method_createZoneManagementService">
         <div class="location">in <a href="../../../../Poweradmin/Application/Controller/BaseController.html#method_createZoneManagementService">
-<abbr title="Poweradmin\Application\Controller\BaseController">BaseController</abbr></a> <a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Application/Controller/BaseController.php#L557">at line 557</a></div>
+<abbr title="Poweradmin\Application\Controller\BaseController">BaseController</abbr></a> <a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Application/Controller/BaseController.php#L572">at line 572</a></div>
         <code>            protected        <a href="../../../../Poweradmin/Domain/Service/Zone/ZoneManagementService.html"><abbr title="Poweradmin\Domain\Service\Zone\ZoneManagementService">ZoneManagementService</abbr></a>
     <strong>createZoneManagementService</strong>()
         </code>
@@ -2366,7 +2434,7 @@ so a zone lookup skipped on &quot;none&quot; still explains itself on the page.<
                     <div class="method-item">
                     <h3 id="method_createZoneCreateService">
         <div class="location">in <a href="../../../../Poweradmin/Application/Controller/BaseController.html#method_createZoneCreateService">
-<abbr title="Poweradmin\Application\Controller\BaseController">BaseController</abbr></a> <a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Application/Controller/BaseController.php#L565">at line 565</a></div>
+<abbr title="Poweradmin\Application\Controller\BaseController">BaseController</abbr></a> <a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Application/Controller/BaseController.php#L580">at line 580</a></div>
         <code>            protected        <a href="../../../../Poweradmin/Application/Service/Zone/ZoneCreateService.html"><abbr title="Poweradmin\Application\Service\Zone\ZoneCreateService">ZoneCreateService</abbr></a>
     <strong>createZoneCreateService</strong>()
         </code>
@@ -2400,7 +2468,7 @@ so a zone lookup skipped on &quot;none&quot; still explains itself on the page.<
                     <div class="method-item">
                     <h3 id="method_moduleRegistry">
         <div class="location">in <a href="../../../../Poweradmin/Application/Controller/BaseController.html#method_moduleRegistry">
-<abbr title="Poweradmin\Application\Controller\BaseController">BaseController</abbr></a> <a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Application/Controller/BaseController.php#L573">at line 573</a></div>
+<abbr title="Poweradmin\Application\Controller\BaseController">BaseController</abbr></a> <a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Application/Controller/BaseController.php#L588">at line 588</a></div>
         <code>            protected        <a href="../../../../Poweradmin/Application/Module/ModuleRegistry.html"><abbr title="Poweradmin\Application\Module\ModuleRegistry">ModuleRegistry</abbr></a>
     <strong>moduleRegistry</strong>()
         </code>
@@ -2434,7 +2502,7 @@ so a zone lookup skipped on &quot;none&quot; still explains itself on the page.<
                     <div class="method-item">
                     <h3 id="method_moduleCapabilityData">
         <div class="location">in <a href="../../../../Poweradmin/Application/Controller/BaseController.html#method_moduleCapabilityData">
-<abbr title="Poweradmin\Application\Controller\BaseController">BaseController</abbr></a> <a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Application/Controller/BaseController.php#L585">at line 585</a></div>
+<abbr title="Poweradmin\Application\Controller\BaseController">BaseController</abbr></a> <a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Application/Controller/BaseController.php#L600">at line 600</a></div>
         <code>            protected        array
     <strong>moduleCapabilityData</strong>(string $capability, array $context = [])
         </code>
@@ -2484,7 +2552,7 @@ links, export formats), honouring each module's admin restriction.</p></p>
                     <div class="method-item">
                     <h3 id="method_moduleProvides">
         <div class="location">in <a href="../../../../Poweradmin/Application/Controller/BaseController.html#method_moduleProvides">
-<abbr title="Poweradmin\Application\Controller\BaseController">BaseController</abbr></a> <a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Application/Controller/BaseController.php#L590">at line 590</a></div>
+<abbr title="Poweradmin\Application\Controller\BaseController">BaseController</abbr></a> <a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Application/Controller/BaseController.php#L605">at line 605</a></div>
         <code>            protected        bool
     <strong>moduleProvides</strong>(string $capability)
         </code>
@@ -2529,7 +2597,7 @@ links, export formats), honouring each module's admin restriction.</p></p>
                     <div class="method-item">
                     <h3 id="method_changeApproval">
         <div class="location">in <a href="../../../../Poweradmin/Application/Controller/BaseController.html#method_changeApproval">
-<abbr title="Poweradmin\Application\Controller\BaseController">BaseController</abbr></a> <a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Application/Controller/BaseController.php#L605">at line 605</a></div>
+<abbr title="Poweradmin\Application\Controller\BaseController">BaseController</abbr></a> <a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Application/Controller/BaseController.php#L620">at line 620</a></div>
         <code>            protected        <a href="../../../../Poweradmin/Application/Service/Zone/ChangeApprovalContext.html"><abbr title="Poweradmin\Application\Service\Zone\ChangeApprovalContext">ChangeApprovalContext</abbr></a>
     <strong>changeApproval</strong>()
         </code>
@@ -2564,7 +2632,7 @@ usually getCurrentUserId(). One instance per request.</p></p>
                     <div class="method-item">
                     <h3 id="method_changeApprovalModeForZone">
         <div class="location">in <a href="../../../../Poweradmin/Application/Controller/BaseController.html#method_changeApprovalModeForZone">
-<abbr title="Poweradmin\Application\Controller\BaseController">BaseController</abbr></a> <a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Application/Controller/BaseController.php#L610">at line 610</a></div>
+<abbr title="Poweradmin\Application\Controller\BaseController">BaseController</abbr></a> <a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Application/Controller/BaseController.php#L625">at line 625</a></div>
         <code>            protected        string
     <strong>changeApprovalModeForZone</strong>(int $zoneId)
         </code>
@@ -2609,7 +2677,7 @@ usually getCurrentUserId(). One instance per request.</p></p>
                     <div class="method-item">
                     <h3 id="method_directWriteZoneGate">
         <div class="location">in <a href="../../../../Poweradmin/Application/Controller/BaseController.html#method_directWriteZoneGate">
-<abbr title="Poweradmin\Application\Controller\BaseController">BaseController</abbr></a> <a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Application/Controller/BaseController.php#L621">at line 621</a></div>
+<abbr title="Poweradmin\Application\Controller\BaseController">BaseController</abbr></a> <a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Application/Controller/BaseController.php#L636">at line 636</a></div>
         <code>            protected        <a target="_blank" rel="noopener" href="https://www.php.net/Closure">Closure</a>
     <strong>directWriteZoneGate</strong>()
         </code>
@@ -2644,7 +2712,7 @@ such as the PTR of an A record: refused where the user must file a change reques
                     <div class="method-item">
                     <h3 id="method_getCurrentUserId">
         <div class="location">in <a href="../../../../Poweradmin/Application/Controller/BaseController.html#method_getCurrentUserId">
-<abbr title="Poweradmin\Application\Controller\BaseController">BaseController</abbr></a> <a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Application/Controller/BaseController.php#L636">at line 636</a></div>
+<abbr title="Poweradmin\Application\Controller\BaseController">BaseController</abbr></a> <a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Application/Controller/BaseController.php#L651">at line 651</a></div>
         <code>            protected        int|null
     <strong>getCurrentUserId</strong>()
         </code>
@@ -2678,7 +2746,7 @@ such as the PTR of an A record: refused where the user must file a change reques
                     <div class="method-item">
                     <h3 id="method_assignableOwners">
         <div class="location">in <a href="../../../../Poweradmin/Application/Controller/BaseController.html#method_assignableOwners">
-<abbr title="Poweradmin\Application\Controller\BaseController">BaseController</abbr></a> <a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Application/Controller/BaseController.php#L649">at line 649</a></div>
+<abbr title="Poweradmin\Application\Controller\BaseController">BaseController</abbr></a> <a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Application/Controller/BaseController.php#L664">at line 664</a></div>
         <code>            protected        array
     <strong>assignableOwners</strong>(array $users)
         </code>
@@ -2724,7 +2792,7 @@ only the current user.</p></p>
                     <div class="method-item">
                     <h3 id="method_preservedOwnerChoice">
         <div class="location">in <a href="../../../../Poweradmin/Application/Controller/BaseController.html#method_preservedOwnerChoice">
-<abbr title="Poweradmin\Application\Controller\BaseController">BaseController</abbr></a> <a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Application/Controller/BaseController.php#L662">at line 662</a></div>
+<abbr title="Poweradmin\Application\Controller\BaseController">BaseController</abbr></a> <a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Application/Controller/BaseController.php#L677">at line 677</a></div>
         <code>            protected        int|string
     <strong>preservedOwnerChoice</strong>(array $assignableOwners, mixed $ownerInput)
         </code>
@@ -2775,7 +2843,7 @@ otherwise the current user.</p></p>
                     <div class="method-item">
                     <h3 id="method_reportZoneWrite">
         <div class="location">in <a href="../../../../Poweradmin/Application/Controller/BaseController.html#method_reportZoneWrite">
-<abbr title="Poweradmin\Application\Controller\BaseController">BaseController</abbr></a> <a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Application/Controller/BaseController.php#L671">at line 671</a></div>
+<abbr title="Poweradmin\Application\Controller\BaseController">BaseController</abbr></a> <a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Application/Controller/BaseController.php#L686">at line 686</a></div>
         <code>            protected        void
     <strong>reportZoneWrite</strong>(string $script, <a href="../../../../Poweradmin/Domain/Service/Dns/ZoneWriteResult.html"><abbr title="Poweradmin\Domain\Service\Dns\ZoneWriteResult">ZoneWriteResult</abbr></a> $result, string $successMessage)
         </code>
@@ -2830,7 +2898,7 @@ the result's reason on failure.</p></p>
                     <div class="method-item">
                     <h3 id="method_session">
         <div class="location">in <a href="../../../../Poweradmin/Application/Controller/BaseController.html#method_session">
-<abbr title="Poweradmin\Application\Controller\BaseController">BaseController</abbr></a> <a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Application/Controller/BaseController.php#L679">at line 679</a></div>
+<abbr title="Poweradmin\Application\Controller\BaseController">BaseController</abbr></a> <a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Application/Controller/BaseController.php#L694">at line 694</a></div>
         <code>            protected        <a href="../../../../Poweradmin/Domain/Port/SessionInterface.html"><abbr title="Poweradmin\Domain\Port\SessionInterface">SessionInterface</abbr></a>
     <strong>session</strong>()
         </code>
@@ -2864,7 +2932,7 @@ the result's reason on failure.</p></p>
                     <div class="method-item">
                     <h3 id="method_getUserContextService">
         <div class="location">in <a href="../../../../Poweradmin/Application/Controller/BaseController.html#method_getUserContextService">
-<abbr title="Poweradmin\Application\Controller\BaseController">BaseController</abbr></a> <a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Application/Controller/BaseController.php#L689">at line 689</a></div>
+<abbr title="Poweradmin\Application\Controller\BaseController">BaseController</abbr></a> <a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Application/Controller/BaseController.php#L704">at line 704</a></div>
         <code>            protected        <a href="../../../../Poweradmin/Domain/Service/Auth/UserContextService.html"><abbr title="Poweradmin\Domain\Service\Auth\UserContextService">UserContextService</abbr></a>
     <strong>getUserContextService</strong>()
         </code>
@@ -2898,7 +2966,7 @@ the result's reason on failure.</p></p>
                     <div class="method-item">
                     <h3 id="method_setCurrentPage">
         <div class="location">in <a href="../../../../Poweradmin/Application/Controller/BaseController.html#method_setCurrentPage">
-<abbr title="Poweradmin\Application\Controller\BaseController">BaseController</abbr></a> <a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Application/Controller/BaseController.php#L699">at line 699</a></div>
+<abbr title="Poweradmin\Application\Controller\BaseController">BaseController</abbr></a> <a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Application/Controller/BaseController.php#L714">at line 714</a></div>
         <code>            protected        void
     <strong>setCurrentPage</strong>(string $page)
         </code>
@@ -2942,7 +3010,7 @@ the result's reason on failure.</p></p>
                     <div class="method-item">
                     <h3 id="method_setPageTitle">
         <div class="location">in <a href="../../../../Poweradmin/Application/Controller/BaseController.html#method_setPageTitle">
-<abbr title="Poweradmin\Application\Controller\BaseController">BaseController</abbr></a> <a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Application/Controller/BaseController.php#L709">at line 709</a></div>
+<abbr title="Poweradmin\Application\Controller\BaseController">BaseController</abbr></a> <a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Application/Controller/BaseController.php#L724">at line 724</a></div>
         <code>            protected        void
     <strong>setPageTitle</strong>(string $title)
         </code>
@@ -2986,7 +3054,7 @@ the result's reason on failure.</p></p>
                     <div class="method-item">
                     <h3 id="method_checkPermission">
         <div class="location">in <a href="../../../../Poweradmin/Application/Controller/BaseController.html#method_checkPermission">
-<abbr title="Poweradmin\Application\Controller\BaseController">BaseController</abbr></a> <a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Application/Controller/BaseController.php#L720">at line 720</a></div>
+<abbr title="Poweradmin\Application\Controller\BaseController">BaseController</abbr></a> <a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Application/Controller/BaseController.php#L735">at line 735</a></div>
         <code>                    void
     <strong>checkPermission</strong>(string $permission, string $errorMessage)
         </code>
@@ -3035,7 +3103,7 @@ the result's reason on failure.</p></p>
                     <div class="method-item">
                     <h3 id="method_requireNumericParam">
         <div class="location">in <a href="../../../../Poweradmin/Application/Controller/BaseController.html#method_requireNumericParam">
-<abbr title="Poweradmin\Application\Controller\BaseController">BaseController</abbr></a> <a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Application/Controller/BaseController.php#L746">at line 746</a></div>
+<abbr title="Poweradmin\Application\Controller\BaseController">BaseController</abbr></a> <a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Application/Controller/BaseController.php#L761">at line 761</a></div>
         <code>            protected        int
     <strong>requireNumericParam</strong>(string $name, string|null $error = null)
         </code>
@@ -3085,7 +3153,7 @@ with an error page.</p></p>
                     <div class="method-item">
                     <h3 id="method_renderNotFound">
         <div class="location">in <a href="../../../../Poweradmin/Application/Controller/BaseController.html#method_renderNotFound">
-<abbr title="Poweradmin\Application\Controller\BaseController">BaseController</abbr></a> <a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Application/Controller/BaseController.php#L759">at line 759</a></div>
+<abbr title="Poweradmin\Application\Controller\BaseController">BaseController</abbr></a> <a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Application/Controller/BaseController.php#L774">at line 774</a></div>
         <code>            protected        void
     <strong>renderNotFound</strong>()
         </code>
@@ -3119,7 +3187,7 @@ with an error page.</p></p>
                     <div class="method-item">
                     <h3 id="method_showError">
         <div class="location">in <a href="../../../../Poweradmin/Application/Controller/BaseController.html#method_showError">
-<abbr title="Poweradmin\Application\Controller\BaseController">BaseController</abbr></a> <a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Application/Controller/BaseController.php#L771">at line 771</a></div>
+<abbr title="Poweradmin\Application\Controller\BaseController">BaseController</abbr></a> <a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Application/Controller/BaseController.php#L786">at line 786</a></div>
         <code>                    void
     <strong>showError</strong>(string $error, string|null $recordName = null)
         </code>
@@ -3168,7 +3236,7 @@ with an error page.</p></p>
                     <div class="method-item">
                     <h3 id="method_getRequest">
         <div class="location">in <a href="../../../../Poweradmin/Application/Controller/BaseController.html#method_getRequest">
-<abbr title="Poweradmin\Application\Controller\BaseController">BaseController</abbr></a> <a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Application/Controller/BaseController.php#L839">at line 839</a></div>
+<abbr title="Poweradmin\Application\Controller\BaseController">BaseController</abbr></a> <a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Application/Controller/BaseController.php#L854">at line 854</a></div>
         <code>                    array
     <strong>getRequest</strong>()
         </code>
@@ -3202,7 +3270,7 @@ with an error page.</p></p>
                     <div class="method-item">
                     <h3 id="method_getSafeRequestValue">
         <div class="location">in <a href="../../../../Poweradmin/Application/Controller/BaseController.html#method_getSafeRequestValue">
-<abbr title="Poweradmin\Application\Controller\BaseController">BaseController</abbr></a> <a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Application/Controller/BaseController.php#L850">at line 850</a></div>
+<abbr title="Poweradmin\Application\Controller\BaseController">BaseController</abbr></a> <a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Application/Controller/BaseController.php#L865">at line 865</a></div>
         <code>                    string
     <strong>getSafeRequestValue</strong>(string $key)
         </code>
@@ -3246,7 +3314,7 @@ with an error page.</p></p>
                     <div class="method-item">
                     <h3 id="method_setValidationConstraints">
         <div class="location">in <a href="../../../../Poweradmin/Application/Controller/BaseController.html#method_setValidationConstraints">
-<abbr title="Poweradmin\Application\Controller\BaseController">BaseController</abbr></a> <a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Application/Controller/BaseController.php#L879">at line 879</a></div>
+<abbr title="Poweradmin\Application\Controller\BaseController">BaseController</abbr></a> <a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Application/Controller/BaseController.php#L894">at line 894</a></div>
         <code>                    void
     <strong>setValidationConstraints</strong>(array $constraints)
         </code>
@@ -3290,7 +3358,7 @@ with an error page.</p></p>
                     <div class="method-item">
                     <h3 id="method_doValidateRequest">
         <div class="location">in <a href="../../../../Poweradmin/Application/Controller/BaseController.html#method_doValidateRequest">
-<abbr title="Poweradmin\Application\Controller\BaseController">BaseController</abbr></a> <a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Application/Controller/BaseController.php#L890">at line 890</a></div>
+<abbr title="Poweradmin\Application\Controller\BaseController">BaseController</abbr></a> <a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Application/Controller/BaseController.php#L905">at line 905</a></div>
         <code>                    bool
     <strong>doValidateRequest</strong>(array|null $data = null)
         </code>
@@ -3334,7 +3402,7 @@ with an error page.</p></p>
                     <div class="method-item">
                     <h3 id="method_showFirstValidationError">
         <div class="location">in <a href="../../../../Poweradmin/Application/Controller/BaseController.html#method_showFirstValidationError">
-<abbr title="Poweradmin\Application\Controller\BaseController">BaseController</abbr></a> <a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Application/Controller/BaseController.php#L900">at line 900</a></div>
+<abbr title="Poweradmin\Application\Controller\BaseController">BaseController</abbr></a> <a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Application/Controller/BaseController.php#L915">at line 915</a></div>
         <code>                    void
     <strong>showFirstValidationError</strong>(array|null $data = null)
         </code>
@@ -3378,7 +3446,7 @@ with an error page.</p></p>
                     <div class="method-item">
                     <h3 id="method_addSystemMessage">
         <div class="location">in <a href="../../../../Poweradmin/Application/Controller/BaseController.html#method_addSystemMessage">
-<abbr title="Poweradmin\Application\Controller\BaseController">BaseController</abbr></a> <a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Application/Controller/BaseController.php#L915">at line 915</a></div>
+<abbr title="Poweradmin\Application\Controller\BaseController">BaseController</abbr></a> <a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Application/Controller/BaseController.php#L930">at line 930</a></div>
         <code>                    void
     <strong>addSystemMessage</strong>(string $type, string $content)
         </code>
@@ -3428,7 +3496,7 @@ with an error page.</p></p>
 
     
 </div><div id="footer">
-        Generated by <a href="https://github.com/code-lts/doctum">Doctum, a API Documentation generator and fork of Sami</a>.            <br/>Poweradmin 4.6.0, master branch, <a href="https://github.com/poweradmin/poweradmin/commit/0a932bf" rel="noreferrer" target="_blank">commit 0a932bf,</a> built 2026-12-05 06:44 UTC.</div></div>
+        Generated by <a href="https://github.com/code-lts/doctum">Doctum, a API Documentation generator and fork of Sami</a>.            <br/>Poweradmin 4.6.0, master branch, <a href="https://github.com/poweradmin/poweradmin/commit/f5b1b09" rel="noreferrer" target="_blank">commit f5b1b09,</a> built 2026-12-05 08:19 UTC.</div></div>
     </div>
     </body>
 

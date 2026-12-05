@@ -1689,6 +1689,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#tls-and-post-quantum-key-exchange" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TLS and post-quantum key exchange
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -7771,6 +7782,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#tls-and-post-quantum-key-exchange" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TLS and post-quantum key exchange
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -8070,19 +8092,47 @@ that every request arrives over HTTPS. Set it there once HTTPS works for all use
 <div class="language-apache highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="nb">Header</span><span class="w"> </span>always<span class="w"> </span>set<span class="w"> </span>Strict-Transport-Security<span class="w"> </span><span class="s2">"max-age=31536000"</span>
 </code></pre></div>
 <p>Add <code>includeSubDomains</code> only when every subdomain of the host is served over HTTPS.</p>
+<h3 id="tls-and-post-quantum-key-exchange">TLS and post-quantum key exchange<a class="headerlink" href="#tls-and-post-quantum-key-exchange" title="Permanent link">&para;</a></h3>
+<p>Current browsers and clients offer the hybrid key exchange group <code>X25519MLKEM768</code>. It protects traffic
+that is recorded today from being decrypted later by a quantum computer ("harvest now, decrypt
+later"). The Poweradmin Docker image serves plain HTTP, so the proxy that terminates TLS decides
+whether this group is used.</p>
+<ul>
+<li>
+<p><strong>nginx and Apache:</strong> need to be built against OpenSSL 3.5 or newer, which supports the group and
+  offers it by default. Do not restrict the groups to a list that leaves it out. nginx uses
+  <code>ssl_ecdh_curve</code>, whose default <code>auto</code> uses the OpenSSL built-in list. To list groups yourself, include
+  the hybrid first:</p>
+<div class="language-nginx highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="k">ssl_ecdh_curve</span><span class="w"> </span><span class="s">X25519MLKEM768:X25519:prime256v1:secp384r1</span><span class="p">;</span>
+</code></pre></div>
+<div class="language-apache highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="nb">SSLOpenSSLConfCmd</span><span class="w"> </span>Groups<span class="w"> </span>X25519MLKEM768:X25519:prime256v1:secp384r1
+</code></pre></div>
+</li>
+<li>
+<p><strong>Caddy:</strong> enabled by default since 2.10.0.</p>
+</li>
+<li><strong>Traefik:</strong> release notes list <code>X25519MLKEM768</code> from v3.5. The examples on this page pin <code>v3.3</code>;
+  use a newer tag if you want the hybrid group.</li>
+</ul>
+<p>To check what a server negotiates, run this with OpenSSL 3.5 or newer, or open the security tab in the
+browser developer tools:</p>
+<div class="language-bash highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>openssl<span class="w"> </span>s_client<span class="w"> </span>-connect<span class="w"> </span>poweradmin.example.com:443<span class="w"> </span>-groups<span class="w"> </span>X25519MLKEM768
+</code></pre></div>
+<p>LDAP, SMTP and database connections made by Poweradmin take their key exchange from the TLS library of
+the host (or container image) that runs PHP: OpenSSL in most cases, GnuTLS for LDAP on some distributions.</p>
 <h2 id="health-endpoints-v450">Health endpoints <em>(v4.5.0+)</em><a class="headerlink" href="#health-endpoints-v450" title="Permanent link">&para;</a></h2>
 <p>If you enable the health endpoints, restrict them at the proxy. They answer without a
 session and without an API key, so anyone who can reach the path can call them.</p>
 <p>nginx uses the first regex location that matches. Put the nginx block before any <code>location ~ ^/api</code> block, or <code>/api/health</code> is served by that block and the allow and deny lines never apply.</p>
-<div class="language-nginx highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="k">location</span><span class="w"> </span><span class="p">~</span><span class="w"> </span><span class="sr">^/(ping|api/health)$</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="w">    </span><span class="kn">allow</span><span class="w"> </span><span class="mi">10</span><span class="s">.0.0.0/8</span><span class="p">;</span>
-<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="w">    </span><span class="kn">deny</span><span class="w"> </span><span class="s">all</span><span class="p">;</span>
-<a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a><span class="w">    </span><span class="kn">try_files</span><span class="w"> </span><span class="nv">$uri</span><span class="w"> </span><span class="s">/index.php</span><span class="nv">$is_args$args</span><span class="p">;</span>
-<a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a><span class="p">}</span>
+<div class="language-nginx highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="k">location</span><span class="w"> </span><span class="p">~</span><span class="w"> </span><span class="sr">^/(ping|api/health)$</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="w">    </span><span class="kn">allow</span><span class="w"> </span><span class="mi">10</span><span class="s">.0.0.0/8</span><span class="p">;</span>
+<a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="w">    </span><span class="kn">deny</span><span class="w"> </span><span class="s">all</span><span class="p">;</span>
+<a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a><span class="w">    </span><span class="kn">try_files</span><span class="w"> </span><span class="nv">$uri</span><span class="w"> </span><span class="s">/index.php</span><span class="nv">$is_args$args</span><span class="p">;</span>
+<a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a><span class="p">}</span>
 </code></pre></div>
-<div class="language-apache highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="nt">&lt;LocationMatch</span><span class="w"> </span><span class="s">"^/(ping|api/health)$"</span><span class="nt">&gt;</span>
-<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="w">    </span><span class="nb">Require</span><span class="w"> </span>ip<span class="w"> </span><span class="m">10.0.0.0/8</span>
-<a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="nt">&lt;/LocationMatch&gt;</span>
+<div class="language-apache highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="nt">&lt;LocationMatch</span><span class="w"> </span><span class="s">"^/(ping|api/health)$"</span><span class="nt">&gt;</span>
+<a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="w">    </span><span class="nb">Require</span><span class="w"> </span>ip<span class="w"> </span><span class="m">10.0.0.0/8</span>
+<a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="nt">&lt;/LocationMatch&gt;</span>
 </code></pre></div>
 <p>See <a href="../../operations/health-checks/">Health Checks</a>.</p>
 

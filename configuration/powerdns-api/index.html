@@ -8221,6 +8221,13 @@ RRset can be fetched instead of a whole zone. See
 <a id="__codelineno-4-25" name="__codelineno-4-25" href="#__codelineno-4-25"></a><span class="x">    // PowerDNS database settings are NOT needed in API mode</span>
 <a id="__codelineno-4-26" name="__codelineno-4-26" href="#__codelineno-4-26"></a><span class="x">];</span>
 </code></pre></div>
+<blockquote>
+<p><strong>Note:</strong> The API key is sent with every request, so plain <code>http://</code> is only suitable when
+Poweradmin and PowerDNS talk over loopback or a private network on the same host. The PowerDNS
+documentation does not describe TLS for the API webserver. When the two are on different hosts, put
+a TLS-terminating proxy (nginx or Caddy) or a tunnel in front of the PowerDNS API and use
+<code>https://</code> in <code>url</code>.</p>
+</blockquote>
 <p><strong>Required:</strong> when <code>dns.backend</code> is <code>api</code>, both <code>pdns_api.url</code> and <code>pdns_api.key</code> must be set. Otherwise Poweradmin fails on the first DNS operation with:</p>
 <div class="language-text highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>dns.backend is set to "api" but pdns_api.url and/or pdns_api.key are not configured.
 <a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>Set both values or change dns.backend to "sql".
@@ -8386,6 +8393,7 @@ RRset was deleted. 5.1.5 deletes them together (PowerDNS pull request 18111).</p
 <a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="w">  </span><span class="nt">PA_PDNS_API_URL</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">http://powerdns:8081</span>
 <a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="w">  </span><span class="nt">PA_PDNS_API_KEY</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">your-api-key</span>
 </code></pre></div>
+<p>Plain HTTP is fine here when both containers share a private Docker network. Use <code>https://</code> if the URL crosses a network.</p>
 <h2 id="security-considerations">Security Considerations<a class="headerlink" href="#security-considerations" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Always use HTTPS for production environments</li>

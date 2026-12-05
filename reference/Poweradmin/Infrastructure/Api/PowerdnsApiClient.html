@@ -140,6 +140,16 @@
                     <tr>
                 <td>
                                                             private
+                                                                                RECORD_COUNT_MIN_VERSION
+                                    </td>
+                <td class="last">
+                    <p><em><p>Zone reads answer record_count (without sending any RRsets) from this version on</p></em></p>
+                    <p></p>
+                </td>
+            </tr>
+                    <tr>
+                <td>
+                                                            private
                                                                                 ZONE_LIST_CATALOG_MIN_VERSION
                                     </td>
                 <td class="last">
@@ -159,7 +169,7 @@
                     
                 </div>
                 <div class="col-md-8">
-                    <a href="#method___construct">__construct</a>(<a href="../../../Poweradmin/Infrastructure/Api/HttpClient.html"><abbr title="Poweradmin\Infrastructure\Api\HttpClient">HttpClient</abbr></a> $httpClient, string $serverName, <a href="../../../Poweradmin/Domain/Port/ApiStatusRecorderInterface.html"><abbr title="Poweradmin\Domain\Port\ApiStatusRecorderInterface">ApiStatusRecorderInterface</abbr></a> $apiStatus, <abbr title="Psr\Log\LoggerInterface">LoggerInterface</abbr>|null $logger = null, string|null $serverVersion = null)
+                    <a href="#method___construct">__construct</a>(<a href="../../../Poweradmin/Infrastructure/Api/HttpClient.html"><abbr title="Poweradmin\Infrastructure\Api\HttpClient">HttpClient</abbr></a> $httpClient, string $serverName, <a href="../../../Poweradmin/Domain/Port/ApiStatusRecorderInterface.html"><abbr title="Poweradmin\Domain\Port\ApiStatusRecorderInterface">ApiStatusRecorderInterface</abbr></a> $apiStatus, <abbr title="Psr\Log\LoggerInterface">LoggerInterface</abbr>|null $logger = null, string|null $serverVersion = null, <a href="../../../Poweradmin/Infrastructure/Session/LargeZoneRegistry.html"><abbr title="Poweradmin\Infrastructure\Session\LargeZoneRegistry">LargeZoneRegistry</abbr></a>|null $largeZones = null, <a href="../../../Poweradmin/Infrastructure/Session/ZoneRecordCountCache.html"><abbr title="Poweradmin\Infrastructure\Session\ZoneRecordCountCache">ZoneRecordCountCache</abbr></a>|null $countCache = null)
         
                                             <p class="no-description">No description</p>
                                     </div>
@@ -544,9 +554,62 @@ zone list empty; only a single zone read reports it.</p></p>                </di
                     array|null
                 </div>
                 <div class="col-md-8">
+                    <a href="#method_getHeldZone">getHeldZone</a>(string $zoneName)
+        
+                                            <p><p>The complete zone body this request already fetched, if it is the named zone.</p></p>                </div>
+                <div class="col-md-2"></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    int|null
+                </div>
+                <div class="col-md-8">
+                    <a href="#method_getZoneRecordCount">getZoneRecordCount</a>(string $zoneName)
+        
+                                            <p><p>Number of records in a zone, read without the zone body. Only PowerDNS 5.2 and
+later can answer; earlier servers would have to send every record, so null.</p></p>                </div>
+                <div class="col-md-2"></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    static&nbsp;int
+                </div>
+                <div class="col-md-8">
+                    <a href="#method_countRecordsIn">countRecordsIn</a>(array $zoneData)
+        
+                                            <p><p>Records in a zone body, as the flattened record list would count them.</p></p>                </div>
+                <div class="col-md-2"></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    int|null
+                </div>
+                <div class="col-md-8">
+                    <a href="#method_getCachedRecordCount">getCachedRecordCount</a>(string $zoneName)
+        
+                                            <p><p>The count remembered from an earlier full read of this zone, while the serial in the zone
+list this request already holds still matches. Never asks PowerDNS for anything.</p></p>                </div>
+                <div class="col-md-2"></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    array|null
+                </div>
+                <div class="col-md-8">
                     <a href="#method_getZone">getZone</a>(string $zoneName, bool $includeRrsets = true, array $filters = [])
         
                                             <p><p>Get a single zone with its RRsets</p></p>                </div>
+                <div class="col-md-2"></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    bool
+                </div>
+                <div class="col-md-8">
+                    <a href="#method_isZoneTooLarge">isZoneTooLarge</a>(string $zoneName)
+        
+                                            <p><p>Whether a full read of this zone was refused earlier in the session and the zone
+has not changed since. A changed serial or timeout setting lifts the refusal.</p></p>                </div>
                 <div class="col-md-2"></div>
             </div>
                     <div class="row">
@@ -784,9 +847,9 @@ e.g. PUT /networks/192.168.0.0/16.</p></p>                </div>
             <div id="method-details">
                     <div class="method-item">
                     <h3 id="method___construct">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Api/PowerdnsApiClient.php#L90">at line 90</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Api/PowerdnsApiClient.php#L107">at line 107</a></div>
         <code>                    
-    <strong>__construct</strong>(<a href="../../../Poweradmin/Infrastructure/Api/HttpClient.html"><abbr title="Poweradmin\Infrastructure\Api\HttpClient">HttpClient</abbr></a> $httpClient, string $serverName, <a href="../../../Poweradmin/Domain/Port/ApiStatusRecorderInterface.html"><abbr title="Poweradmin\Domain\Port\ApiStatusRecorderInterface">ApiStatusRecorderInterface</abbr></a> $apiStatus, <abbr title="Psr\Log\LoggerInterface">LoggerInterface</abbr>|null $logger = null, string|null $serverVersion = null)
+    <strong>__construct</strong>(<a href="../../../Poweradmin/Infrastructure/Api/HttpClient.html"><abbr title="Poweradmin\Infrastructure\Api\HttpClient">HttpClient</abbr></a> $httpClient, string $serverName, <a href="../../../Poweradmin/Domain/Port/ApiStatusRecorderInterface.html"><abbr title="Poweradmin\Domain\Port\ApiStatusRecorderInterface">ApiStatusRecorderInterface</abbr></a> $apiStatus, <abbr title="Psr\Log\LoggerInterface">LoggerInterface</abbr>|null $logger = null, string|null $serverVersion = null, <a href="../../../Poweradmin/Infrastructure/Session/LargeZoneRegistry.html"><abbr title="Poweradmin\Infrastructure\Session\LargeZoneRegistry">LargeZoneRegistry</abbr></a>|null $largeZones = null, <a href="../../../Poweradmin/Infrastructure/Session/ZoneRecordCountCache.html"><abbr title="Poweradmin\Infrastructure\Session\ZoneRecordCountCache">ZoneRecordCountCache</abbr></a>|null $countCache = null)
         </code>
     </h3>
     <div class="details">    
@@ -828,6 +891,17 @@ e.g. PUT /networks/192.168.0.0/16.</p></p>                </div>
                 <td><p>Skips the capability probe when the caller
 already knows the PowerDNS version</p></td>
             </tr>
+                    <tr>
+                <td><a href="../../../Poweradmin/Infrastructure/Session/LargeZoneRegistry.html"><abbr title="Poweradmin\Infrastructure\Session\LargeZoneRegistry">LargeZoneRegistry</abbr></a>|null</td>
+                <td>$largeZones</td>
+                <td><p>Session-scoped memory of zones too large to read in
+full; without one (CLI) every full read is attempted</p></td>
+            </tr>
+                    <tr>
+                <td><a href="../../../Poweradmin/Infrastructure/Session/ZoneRecordCountCache.html"><abbr title="Poweradmin\Infrastructure\Session\ZoneRecordCountCache">ZoneRecordCountCache</abbr></a>|null</td>
+                <td>$countCache</td>
+                <td><p>Session-scoped record counts of zones read in full</p></td>
+            </tr>
             </table>
 
             
@@ -840,7 +914,7 @@ already knows the PowerDNS version</p></td>
             </div>
                     <div class="method-item">
                     <h3 id="method_flushZoneCache">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Api/PowerdnsApiClient.php#L158">at line 158</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Api/PowerdnsApiClient.php#L193">at line 193</a></div>
         <code>                    bool
     <strong>flushZoneCache</strong>(string $zoneName)
         </code>
@@ -884,7 +958,7 @@ so a zone written straight to the database is served without waiting.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_rectifyZone">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Api/PowerdnsApiClient.php#L176">at line 176</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Api/PowerdnsApiClient.php#L211">at line 211</a></div>
         <code>                    bool
     <strong>rectifyZone</strong>(<a href="../../../Poweradmin/Domain/Model/Zone.html"><abbr title="Poweradmin\Domain\Model\Zone">Zone</abbr></a> $zone)
         </code>
@@ -927,7 +1001,7 @@ so a zone written straight to the database is served without waiting.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_secureZone">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Api/PowerdnsApiClient.php#L198">at line 198</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Api/PowerdnsApiClient.php#L233">at line 233</a></div>
         <code>                    bool
     <strong>secureZone</strong>(<a href="../../../Poweradmin/Domain/Model/Zone.html"><abbr title="Poweradmin\Domain\Model\Zone">Zone</abbr></a> $zone)
         </code>
@@ -970,7 +1044,7 @@ so a zone written straight to the database is served without waiting.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_unsecureZone">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Api/PowerdnsApiClient.php#L218">at line 218</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Api/PowerdnsApiClient.php#L253">at line 253</a></div>
         <code>                    bool
     <strong>unsecureZone</strong>(<a href="../../../Poweradmin/Domain/Model/Zone.html"><abbr title="Poweradmin\Domain\Model\Zone">Zone</abbr></a> $zone)
         </code>
@@ -1013,7 +1087,7 @@ so a zone written straight to the database is served without waiting.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_getAllZones">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Api/PowerdnsApiClient.php#L248">at line 248</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Api/PowerdnsApiClient.php#L283">at line 283</a></div>
         <code>                    array
     <strong>getAllZones</strong>(bool $withDnssec = true)
         </code>
@@ -1056,7 +1130,7 @@ so a zone written straight to the database is served without waiting.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_getAllZoneStats">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Api/PowerdnsApiClient.php#L271">at line 271</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Api/PowerdnsApiClient.php#L306">at line 306</a></div>
         <code>                    array
     <strong>getAllZoneStats</strong>(bool $withDnssec = true)
         </code>
@@ -1100,7 +1174,7 @@ must fetch it per zone.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_getZoneCounts">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Api/PowerdnsApiClient.php#L299">at line 299</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Api/PowerdnsApiClient.php#L334">at line 334</a></div>
         <code>                    array|null
     <strong>getZoneCounts</strong>()
         </code>
@@ -1134,7 +1208,7 @@ from a single zone list request.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_getAllZoneKinds">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Api/PowerdnsApiClient.php#L337">at line 337</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Api/PowerdnsApiClient.php#L372">at line 372</a></div>
         <code>                    array
     <strong>getAllZoneKinds</strong>(bool $withDnssec = false)
         </code>
@@ -1183,7 +1257,7 @@ list under two different URLs.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_canonicalZoneName">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Api/PowerdnsApiClient.php#L365">at line 365</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Api/PowerdnsApiClient.php#L400">at line 400</a></div>
         <code>        static            string
     <strong>canonicalZoneName</strong>(string $name)
         </code>
@@ -1228,7 +1302,7 @@ zone that is accepted and then silently never published.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_createZone">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Api/PowerdnsApiClient.php#L376">at line 376</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Api/PowerdnsApiClient.php#L411">at line 411</a></div>
         <code>                    bool
     <strong>createZone</strong>(<a href="../../../Poweradmin/Domain/Model/Zone.html"><abbr title="Poweradmin\Domain\Model\Zone">Zone</abbr></a> $zone)
         </code>
@@ -1271,7 +1345,7 @@ zone that is accepted and then silently never published.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_updateZone">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Api/PowerdnsApiClient.php#L398">at line 398</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Api/PowerdnsApiClient.php#L433">at line 433</a></div>
         <code>                    bool
     <strong>updateZone</strong>(<a href="../../../Poweradmin/Domain/Model/Zone.html"><abbr title="Poweradmin\Domain\Model\Zone">Zone</abbr></a> $zone)
         </code>
@@ -1314,7 +1388,7 @@ zone that is accepted and then silently never published.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_deleteZone">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Api/PowerdnsApiClient.php#L420">at line 420</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Api/PowerdnsApiClient.php#L455">at line 455</a></div>
         <code>                    bool
     <strong>deleteZone</strong>(<a href="../../../Poweradmin/Domain/Model/Zone.html"><abbr title="Poweradmin\Domain\Model\Zone">Zone</abbr></a> $zone)
         </code>
@@ -1357,7 +1431,7 @@ zone that is accepted and then silently never published.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_getZoneKeys">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Api/PowerdnsApiClient.php#L439">at line 439</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Api/PowerdnsApiClient.php#L474">at line 474</a></div>
         <code>                    array
     <strong>getZoneKeys</strong>(<a href="../../../Poweradmin/Domain/Model/Zone.html"><abbr title="Poweradmin\Domain\Model\Zone">Zone</abbr></a> $zone)
         </code>
@@ -1400,7 +1474,7 @@ zone that is accepted and then silently never published.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_fetchZoneKeys">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Api/PowerdnsApiClient.php#L450">at line 450</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Api/PowerdnsApiClient.php#L485">at line 485</a></div>
         <code>                    array|null
     <strong>fetchZoneKeys</strong>(<a href="../../../Poweradmin/Domain/Model/Zone.html"><abbr title="Poweradmin\Domain\Model\Zone">Zone</abbr></a> $zone)
         </code>
@@ -1443,7 +1517,7 @@ zone that is accepted and then silently never published.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_addZoneKey">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Api/PowerdnsApiClient.php#L489">at line 489</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Api/PowerdnsApiClient.php#L524">at line 524</a></div>
         <code>                    bool
     <strong>addZoneKey</strong>(<a href="../../../Poweradmin/Domain/Model/Zone.html"><abbr title="Poweradmin\Domain\Model\Zone">Zone</abbr></a> $zone, <a href="../../../Poweradmin/Domain/Model/CryptoKey.html"><abbr title="Poweradmin\Domain\Model\CryptoKey">CryptoKey</abbr></a> $key)
         </code>
@@ -1492,7 +1566,7 @@ zone that is accepted and then silently never published.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_createZoneKey">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Api/PowerdnsApiClient.php#L512">at line 512</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Api/PowerdnsApiClient.php#L547">at line 547</a></div>
         <code>                    <a href="../../../Poweradmin/Domain/Model/CryptoKey.html"><abbr title="Poweradmin\Domain\Model\CryptoKey">CryptoKey</abbr></a>|null
     <strong>createZoneKey</strong>(<a href="../../../Poweradmin/Domain/Model/Zone.html"><abbr title="Poweradmin\Domain\Model\Zone">Zone</abbr></a> $zone, <a href="../../../Poweradmin/Domain/Model/CryptoKey.html"><abbr title="Poweradmin\Domain\Model\CryptoKey">CryptoKey</abbr></a> $key, bool $active = false)
         </code>
@@ -1545,7 +1619,7 @@ zone that is accepted and then silently never published.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_createZoneKeyFromPrivateKey">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Api/PowerdnsApiClient.php#L548">at line 548</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Api/PowerdnsApiClient.php#L583">at line 583</a></div>
         <code>                    <a href="../../../Poweradmin/Domain/Model/CryptoKey.html"><abbr title="Poweradmin\Domain\Model\CryptoKey">CryptoKey</abbr></a>|<abbr title="Poweradmin\Domain\Service\Zone\DnssecKeyOutcome">DnssecKeyOutcome</abbr>
     <strong>createZoneKeyFromPrivateKey</strong>(<a href="../../../Poweradmin/Domain/Model/Zone.html"><abbr title="Poweradmin\Domain\Model\Zone">Zone</abbr></a> $zone, string $keyType, string $privateKey, bool $active = false)
         </code>
@@ -1609,7 +1683,7 @@ could not parse the key (HTTP 422), or FAILED</p></td>
             </div>
                     <div class="method-item">
                     <h3 id="method_getZoneKeyWithPrivate">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Api/PowerdnsApiClient.php#L581">at line 581</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Api/PowerdnsApiClient.php#L616">at line 616</a></div>
         <code>                    array|null
     <strong>getZoneKeyWithPrivate</strong>(<a href="../../../Poweradmin/Domain/Model/Zone.html"><abbr title="Poweradmin\Domain\Model\Zone">Zone</abbr></a> $zone, int $keyId)
         </code>
@@ -1659,7 +1733,7 @@ omits it). Returns null when the key cannot be retrieved.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_activateZoneKey">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Api/PowerdnsApiClient.php#L604">at line 604</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Api/PowerdnsApiClient.php#L639">at line 639</a></div>
         <code>                    bool
     <strong>activateZoneKey</strong>(<a href="../../../Poweradmin/Domain/Model/Zone.html"><abbr title="Poweradmin\Domain\Model\Zone">Zone</abbr></a> $zone, <a href="../../../Poweradmin/Domain/Model/CryptoKey.html"><abbr title="Poweradmin\Domain\Model\CryptoKey">CryptoKey</abbr></a> $key)
         </code>
@@ -1707,7 +1781,7 @@ omits it). Returns null when the key cannot be retrieved.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_deactivateZoneKey">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Api/PowerdnsApiClient.php#L625">at line 625</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Api/PowerdnsApiClient.php#L660">at line 660</a></div>
         <code>                    bool
     <strong>deactivateZoneKey</strong>(<a href="../../../Poweradmin/Domain/Model/Zone.html"><abbr title="Poweradmin\Domain\Model\Zone">Zone</abbr></a> $zone, <a href="../../../Poweradmin/Domain/Model/CryptoKey.html"><abbr title="Poweradmin\Domain\Model\CryptoKey">CryptoKey</abbr></a> $key)
         </code>
@@ -1755,7 +1829,7 @@ omits it). Returns null when the key cannot be retrieved.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_removeZoneKey">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Api/PowerdnsApiClient.php#L646">at line 646</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Api/PowerdnsApiClient.php#L681">at line 681</a></div>
         <code>                    bool
     <strong>removeZoneKey</strong>(<a href="../../../Poweradmin/Domain/Model/Zone.html"><abbr title="Poweradmin\Domain\Model\Zone">Zone</abbr></a> $zone, <a href="../../../Poweradmin/Domain/Model/CryptoKey.html"><abbr title="Poweradmin\Domain\Model\CryptoKey">CryptoKey</abbr></a> $key)
         </code>
@@ -1803,7 +1877,7 @@ omits it). Returns null when the key cannot be retrieved.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_isZoneSecured">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Api/PowerdnsApiClient.php#L665">at line 665</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Api/PowerdnsApiClient.php#L700">at line 700</a></div>
         <code>                    bool
     <strong>isZoneSecured</strong>(<a href="../../../Poweradmin/Domain/Model/Zone.html"><abbr title="Poweradmin\Domain\Model\Zone">Zone</abbr></a> $zone)
         </code>
@@ -1846,7 +1920,7 @@ omits it). Returns null when the key cannot be retrieved.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_fetchZoneSecured">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Api/PowerdnsApiClient.php#L676">at line 676</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Api/PowerdnsApiClient.php#L711">at line 711</a></div>
         <code>                    bool|null
     <strong>fetchZoneSecured</strong>(<a href="../../../Poweradmin/Domain/Model/Zone.html"><abbr title="Poweradmin\Domain\Model\Zone">Zone</abbr></a> $zone)
         </code>
@@ -1889,7 +1963,7 @@ omits it). Returns null when the key cannot be retrieved.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_getZoneMetadata">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Api/PowerdnsApiClient.php#L699">at line 699</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Api/PowerdnsApiClient.php#L725">at line 725</a></div>
         <code>                    array
     <strong>getZoneMetadata</strong>(<a href="../../../Poweradmin/Domain/Model/Zone.html"><abbr title="Poweradmin\Domain\Model\Zone">Zone</abbr></a> $zone)
         </code>
@@ -1932,7 +2006,7 @@ omits it). Returns null when the key cannot be retrieved.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_getZoneMetadataKind">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Api/PowerdnsApiClient.php#L723">at line 723</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Api/PowerdnsApiClient.php#L749">at line 749</a></div>
         <code>                    array
     <strong>getZoneMetadataKind</strong>(<a href="../../../Poweradmin/Domain/Model/Zone.html"><abbr title="Poweradmin\Domain\Model\Zone">Zone</abbr></a> $zone, string $kind)
         </code>
@@ -1980,7 +2054,7 @@ omits it). Returns null when the key cannot be retrieved.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_createZoneMetadata">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Api/PowerdnsApiClient.php#L748">at line 748</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Api/PowerdnsApiClient.php#L774">at line 774</a></div>
         <code>                    bool
     <strong>createZoneMetadata</strong>(<a href="../../../Poweradmin/Domain/Model/Zone.html"><abbr title="Poweradmin\Domain\Model\Zone">Zone</abbr></a> $zone, string $kind, array $metadata)
         </code>
@@ -2033,7 +2107,7 @@ omits it). Returns null when the key cannot be retrieved.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_updateZoneMetadata">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Api/PowerdnsApiClient.php#L773">at line 773</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Api/PowerdnsApiClient.php#L799">at line 799</a></div>
         <code>                    bool
     <strong>updateZoneMetadata</strong>(<a href="../../../Poweradmin/Domain/Model/Zone.html"><abbr title="Poweradmin\Domain\Model\Zone">Zone</abbr></a> $zone, string $kind, array $metadata)
         </code>
@@ -2086,7 +2160,7 @@ omits it). Returns null when the key cannot be retrieved.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_deleteZoneMetadata">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Api/PowerdnsApiClient.php#L797">at line 797</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Api/PowerdnsApiClient.php#L823">at line 823</a></div>
         <code>                    bool
     <strong>deleteZoneMetadata</strong>(<a href="../../../Poweradmin/Domain/Model/Zone.html"><abbr title="Poweradmin\Domain\Model\Zone">Zone</abbr></a> $zone, string $kind)
         </code>
@@ -2134,7 +2208,7 @@ omits it). Returns null when the key cannot be retrieved.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_getConfig">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Api/PowerdnsApiClient.php#L815">at line 815</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Api/PowerdnsApiClient.php#L841">at line 841</a></div>
         <code>                    array
     <strong>getConfig</strong>()
         </code>
@@ -2167,7 +2241,7 @@ omits it). Returns null when the key cannot be retrieved.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_getServerInfo">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Api/PowerdnsApiClient.php#L835">at line 835</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Api/PowerdnsApiClient.php#L861">at line 861</a></div>
         <code>                    array
     <strong>getServerInfo</strong>()
         </code>
@@ -2200,7 +2274,7 @@ omits it). Returns null when the key cannot be retrieved.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_getServerConfig">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Api/PowerdnsApiClient.php#L855">at line 855</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Api/PowerdnsApiClient.php#L881">at line 881</a></div>
         <code>                    array
     <strong>getServerConfig</strong>()
         </code>
@@ -2233,7 +2307,7 @@ omits it). Returns null when the key cannot be retrieved.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_getMetrics">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Api/PowerdnsApiClient.php#L872">at line 872</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Api/PowerdnsApiClient.php#L898">at line 898</a></div>
         <code>                    array
     <strong>getMetrics</strong>()
         </code>
@@ -2266,7 +2340,7 @@ omits it). Returns null when the key cannot be retrieved.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_getZoneRrset">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Api/PowerdnsApiClient.php#L901">at line 901</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Api/PowerdnsApiClient.php#L927">at line 927</a></div>
         <code>                    array|null
     <strong>getZoneRrset</strong>(string $zoneName, string $rrsetName, string|null $rrsetType = null)
         </code>
@@ -2321,7 +2395,7 @@ the entire zone, so callers must still scan the RRsets they get back.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_findRrset">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Api/PowerdnsApiClient.php#L922">at line 922</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Api/PowerdnsApiClient.php#L955">at line 955</a></div>
         <code>        static            array|null
     <strong>findRrset</strong>(array $zoneData, string $name, string $type)
         </code>
@@ -2375,7 +2449,7 @@ so an exact match wins and a case-insensitive one is the fallback.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_zoneListOmitsCatalog">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Api/PowerdnsApiClient.php#L944">at line 944</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Api/PowerdnsApiClient.php#L977">at line 977</a></div>
         <code>                    bool
     <strong>zoneListOmitsCatalog</strong>()
         </code>
@@ -2409,7 +2483,7 @@ zone list empty; only a single zone read reports it.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_getZoneCatalogName">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Api/PowerdnsApiClient.php#L961">at line 961</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Api/PowerdnsApiClient.php#L994">at line 994</a></div>
         <code>                    string
     <strong>getZoneCatalogName</strong>(string $zoneName)
         </code>
@@ -2451,8 +2525,182 @@ zone list empty; only a single zone read reports it.</p></p>
 
             </div>
                     <div class="method-item">
+                    <h3 id="method_getHeldZone">
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Api/PowerdnsApiClient.php#L1005">at line 1005</a></div>
+        <code>                    array|null
+    <strong>getHeldZone</strong>(string $zoneName)
+        </code>
+    </h3>
+    <div class="details">    
+            
+    
+            
+
+        <div class="method-description">
+                            <p><p>The complete zone body this request already fetched, if it is the named zone.</p></p>                <p><p>Callers that can use it get the records for free.</p></p>        
+        </div>
+        <div class="tags">
+                            <h4>Parameters</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td>string</td>
+                <td>$zoneName</td>
+                <td></td>
+            </tr>
+            </table>
+
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td>array|null</td>
+            <td></td>
+        </tr>
+    </table>
+
+            
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
+                    <h3 id="method_getZoneRecordCount">
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Api/PowerdnsApiClient.php#L1014">at line 1014</a></div>
+        <code>                    int|null
+    <strong>getZoneRecordCount</strong>(string $zoneName)
+        </code>
+    </h3>
+    <div class="details">    
+            
+    
+            
+
+        <div class="method-description">
+                            <p><p>Number of records in a zone, read without the zone body. Only PowerDNS 5.2 and
+later can answer; earlier servers would have to send every record, so null.</p></p>                        
+        </div>
+        <div class="tags">
+                            <h4>Parameters</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td>string</td>
+                <td>$zoneName</td>
+                <td></td>
+            </tr>
+            </table>
+
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td>int|null</td>
+            <td></td>
+        </tr>
+    </table>
+
+            
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
+                    <h3 id="method_countRecordsIn">
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Api/PowerdnsApiClient.php#L1028">at line 1028</a></div>
+        <code>        static            int
+    <strong>countRecordsIn</strong>(array $zoneData)
+        </code>
+    </h3>
+    <div class="details">    
+            
+    
+            
+
+        <div class="method-description">
+                            <p><p>Records in a zone body, as the flattened record list would count them.</p></p>                        
+        </div>
+        <div class="tags">
+                            <h4>Parameters</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td>array</td>
+                <td>$zoneData</td>
+                <td></td>
+            </tr>
+            </table>
+
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td>int</td>
+            <td></td>
+        </tr>
+    </table>
+
+            
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
+                    <h3 id="method_getCachedRecordCount">
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Api/PowerdnsApiClient.php#L1044">at line 1044</a></div>
+        <code>                    int|null
+    <strong>getCachedRecordCount</strong>(string $zoneName)
+        </code>
+    </h3>
+    <div class="details">    
+            
+    
+            
+
+        <div class="method-description">
+                            <p><p>The count remembered from an earlier full read of this zone, while the serial in the zone
+list this request already holds still matches. Never asks PowerDNS for anything.</p></p>                        
+        </div>
+        <div class="tags">
+                            <h4>Parameters</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td>string</td>
+                <td>$zoneName</td>
+                <td></td>
+            </tr>
+            </table>
+
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td>int|null</td>
+            <td></td>
+        </tr>
+    </table>
+
+            
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
                     <h3 id="method_getZone">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Api/PowerdnsApiClient.php#L1046">at line 1046</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Api/PowerdnsApiClient.php#L1149">at line 1149</a></div>
         <code>                    array|null
     <strong>getZone</strong>(string $zoneName, bool $includeRrsets = true, array $filters = [])
         </code>
@@ -2504,8 +2752,52 @@ zone list empty; only a single zone read reports it.</p></p>
 
             </div>
                     <div class="method-item">
+                    <h3 id="method_isZoneTooLarge">
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Api/PowerdnsApiClient.php#L1218">at line 1218</a></div>
+        <code>                    bool
+    <strong>isZoneTooLarge</strong>(string $zoneName)
+        </code>
+    </h3>
+    <div class="details">    
+            
+    
+            
+
+        <div class="method-description">
+                            <p><p>Whether a full read of this zone was refused earlier in the session and the zone
+has not changed since. A changed serial or timeout setting lifts the refusal.</p></p>                        
+        </div>
+        <div class="tags">
+                            <h4>Parameters</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td>string</td>
+                <td>$zoneName</td>
+                <td></td>
+            </tr>
+            </table>
+
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td>bool</td>
+            <td></td>
+        </tr>
+    </table>
+
+            
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
                     <h3 id="method_createZoneWithData">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Api/PowerdnsApiClient.php#L1103">at line 1103</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Api/PowerdnsApiClient.php#L1283">at line 1283</a></div>
         <code>                    array|null
     <strong>createZoneWithData</strong>(array $zoneData)
         </code>
@@ -2548,7 +2840,7 @@ zone list empty; only a single zone read reports it.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_updateZoneProperties">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Api/PowerdnsApiClient.php#L1127">at line 1127</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Api/PowerdnsApiClient.php#L1307">at line 1307</a></div>
         <code>                    bool
     <strong>updateZoneProperties</strong>(string $zoneName, array $data)
         </code>
@@ -2596,7 +2888,7 @@ zone list empty; only a single zone read reports it.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_retrieveZone">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Api/PowerdnsApiClient.php#L1149">at line 1149</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Api/PowerdnsApiClient.php#L1329">at line 1329</a></div>
         <code>                    bool
     <strong>retrieveZone</strong>(string $zoneName)
         </code>
@@ -2640,7 +2932,7 @@ scheduled refresh. Returns false when the master refuses the transfer.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_notifyZone">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Api/PowerdnsApiClient.php#L1168">at line 1168</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Api/PowerdnsApiClient.php#L1348">at line 1348</a></div>
         <code>                    bool
     <strong>notifyZone</strong>(string $zoneName)
         </code>
@@ -2683,7 +2975,7 @@ scheduled refresh. Returns false when the master refuses the transfer.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_patchZoneRRsets">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Api/PowerdnsApiClient.php#L1192">at line 1192</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Api/PowerdnsApiClient.php#L1372">at line 1372</a></div>
         <code>                    bool
     <strong>patchZoneRRsets</strong>(string $zoneName, array $rrsets)
         </code>
@@ -2731,7 +3023,7 @@ scheduled refresh. Returns false when the master refuses the transfer.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_getLastWriteRejection">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Api/PowerdnsApiClient.php#L1216">at line 1216</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Api/PowerdnsApiClient.php#L1396">at line 1396</a></div>
         <code>                    string|null
     <strong>getLastWriteRejection</strong>()
         </code>
@@ -2765,7 +3057,7 @@ the call succeeded or failed without a PowerDNS verdict (transport, auth).</p></
             </div>
                     <div class="method-item">
                     <h3 id="method_getLastWriteRejectionStatus">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Api/PowerdnsApiClient.php#L1224">at line 1224</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Api/PowerdnsApiClient.php#L1404">at line 1404</a></div>
         <code>                    int|null
     <strong>getLastWriteRejectionStatus</strong>()
         </code>
@@ -2798,7 +3090,7 @@ the call succeeded or failed without a PowerDNS verdict (transport, auth).</p></
             </div>
                     <div class="method-item">
                     <h3 id="method_searchData">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Api/PowerdnsApiClient.php#L1258">at line 1258</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Api/PowerdnsApiClient.php#L1438">at line 1438</a></div>
         <code>                    array
     <strong>searchData</strong>(string $query, string $objectType = &#039;all&#039;, int $max = 100)
         </code>
@@ -2851,7 +3143,7 @@ the call succeeded or failed without a PowerDNS verdict (transport, auth).</p></
             </div>
                     <div class="method-item">
                     <h3 id="method_getAutoprimaries">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Api/PowerdnsApiClient.php#L1290">at line 1290</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Api/PowerdnsApiClient.php#L1470">at line 1470</a></div>
         <code>                    array
     <strong>getAutoprimaries</strong>()
         </code>
@@ -2884,7 +3176,7 @@ the call succeeded or failed without a PowerDNS verdict (transport, auth).</p></
             </div>
                     <div class="method-item">
                     <h3 id="method_addAutoprimary">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Api/PowerdnsApiClient.php#L1315">at line 1315</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Api/PowerdnsApiClient.php#L1495">at line 1495</a></div>
         <code>                    bool
     <strong>addAutoprimary</strong>(string $ip, string $nameserver, string $account = &#039;&#039;)
         </code>
@@ -2937,7 +3229,7 @@ the call succeeded or failed without a PowerDNS verdict (transport, auth).</p></
             </div>
                     <div class="method-item">
                     <h3 id="method_deleteAutoprimary">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Api/PowerdnsApiClient.php#L1340">at line 1340</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Api/PowerdnsApiClient.php#L1520">at line 1520</a></div>
         <code>                    bool
     <strong>deleteAutoprimary</strong>(string $ip, string $nameserver)
         </code>
@@ -2985,7 +3277,7 @@ the call succeeded or failed without a PowerDNS verdict (transport, auth).</p></
             </div>
                     <div class="method-item">
                     <h3 id="method_getTsigKeys">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Api/PowerdnsApiClient.php#L1362">at line 1362</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Api/PowerdnsApiClient.php#L1542">at line 1542</a></div>
         <code>                    array
     <strong>getTsigKeys</strong>()
         </code>
@@ -3018,7 +3310,7 @@ the call succeeded or failed without a PowerDNS verdict (transport, auth).</p></
             </div>
                     <div class="method-item">
                     <h3 id="method_createTsigKey">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Api/PowerdnsApiClient.php#L1387">at line 1387</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Api/PowerdnsApiClient.php#L1567">at line 1567</a></div>
         <code>                    array|null
     <strong>createTsigKey</strong>(string $name, string $algorithm, string $key = &#039;&#039;)
         </code>
@@ -3071,7 +3363,7 @@ the call succeeded or failed without a PowerDNS verdict (transport, auth).</p></
             </div>
                     <div class="method-item">
                     <h3 id="method_deleteTsigKey">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Api/PowerdnsApiClient.php#L1417">at line 1417</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Api/PowerdnsApiClient.php#L1597">at line 1597</a></div>
         <code>                    bool
     <strong>deleteTsigKey</strong>(string $keyId)
         </code>
@@ -3114,7 +3406,7 @@ the call succeeded or failed without a PowerDNS verdict (transport, auth).</p></
             </div>
                     <div class="method-item">
                     <h3 id="method_updateTsigKey">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Api/PowerdnsApiClient.php#L1437">at line 1437</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Api/PowerdnsApiClient.php#L1617">at line 1617</a></div>
         <code>                    bool
     <strong>updateTsigKey</strong>(string $keyId, array $data)
         </code>
@@ -3162,7 +3454,7 @@ the call succeeded or failed without a PowerDNS verdict (transport, auth).</p></
             </div>
                     <div class="method-item">
                     <h3 id="method_listViews">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Api/PowerdnsApiClient.php#L1457">at line 1457</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Api/PowerdnsApiClient.php#L1637">at line 1637</a></div>
         <code>                    array
     <strong>listViews</strong>()
         </code>
@@ -3195,7 +3487,7 @@ the call succeeded or failed without a PowerDNS verdict (transport, auth).</p></
             </div>
                     <div class="method-item">
                     <h3 id="method_listViewZones">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Api/PowerdnsApiClient.php#L1478">at line 1478</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Api/PowerdnsApiClient.php#L1658">at line 1658</a></div>
         <code>                    array
     <strong>listViewZones</strong>(string $view)
         </code>
@@ -3239,7 +3531,7 @@ upstream &quot;zone..variant&quot; form (e.g. &quot;example.com..trusted&quot;).
             </div>
                     <div class="method-item">
                     <h3 id="method_addZoneToView">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Api/PowerdnsApiClient.php#L1497">at line 1497</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Api/PowerdnsApiClient.php#L1677">at line 1677</a></div>
         <code>                    bool
     <strong>addZoneToView</strong>(string $view, string $zoneName)
         </code>
@@ -3288,7 +3580,7 @@ doesn't exist yet, per upstream behaviour.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_removeZoneFromView">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Api/PowerdnsApiClient.php#L1509">at line 1509</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Api/PowerdnsApiClient.php#L1689">at line 1689</a></div>
         <code>                    bool
     <strong>removeZoneFromView</strong>(string $view, string $zoneName)
         </code>
@@ -3337,7 +3629,7 @@ doesn't exist yet, per upstream behaviour.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_listNetworks">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Api/PowerdnsApiClient.php#L1529">at line 1529</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Api/PowerdnsApiClient.php#L1709">at line 1709</a></div>
         <code>                    array
     <strong>listNetworks</strong>()
         </code>
@@ -3371,7 +3663,7 @@ doesn't exist yet, per upstream behaviour.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_setNetworkView">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Api/PowerdnsApiClient.php#L1560">at line 1560</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Api/PowerdnsApiClient.php#L1740">at line 1740</a></div>
         <code>                    bool
     <strong>setNetworkView</strong>(string $cidr, string $view)
         </code>
@@ -3420,7 +3712,7 @@ e.g. PUT /networks/192.168.0.0/16.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_deleteNetwork">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Api/PowerdnsApiClient.php#L1572">at line 1572</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Api/PowerdnsApiClient.php#L1752">at line 1752</a></div>
         <code>                    bool
     <strong>deleteNetwork</strong>(string $cidr)
         </code>
@@ -3466,7 +3758,7 @@ e.g. PUT /networks/192.168.0.0/16.</p></p>
 
     
 </div><div id="footer">
-        Generated by <a href="https://github.com/code-lts/doctum">Doctum, a API Documentation generator and fork of Sami</a>.            <br/>Poweradmin 4.6.0, master branch, <a href="https://github.com/poweradmin/poweradmin/commit/0a932bf" rel="noreferrer" target="_blank">commit 0a932bf,</a> built 2026-12-05 06:44 UTC.</div></div>
+        Generated by <a href="https://github.com/code-lts/doctum">Doctum, a API Documentation generator and fork of Sami</a>.            <br/>Poweradmin 4.6.0, master branch, <a href="https://github.com/poweradmin/poweradmin/commit/f5b1b09" rel="noreferrer" target="_blank">commit f5b1b09,</a> built 2026-12-05 08:19 UTC.</div></div>
     </div>
     </body>
 
