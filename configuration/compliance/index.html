@@ -2879,6 +2879,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#hardening-checklist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hardening checklist
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#requirements-reachable-by-configuration" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -7469,6 +7480,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#hardening-checklist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hardening checklist
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#requirements-reachable-by-configuration" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -7535,6 +7557,20 @@ own hardening.</p>
 <p>Docker installs set the same values through the <code>PA_*</code> environment variables shown in brackets.
 <code>settings.php</code> is generated on the first start only, so changing a variable later has no effect
 until the file is regenerated (see <a href="../../installation/docker/">Docker</a>).</p>
+<h2 id="hardening-checklist">Hardening checklist<a class="headerlink" href="#hardening-checklist" title="Permanent link">&para;</a></h2>
+<p>A short list for any production install, before the framework-specific settings below:</p>
+<ul>
+<li>Remove the <code>install/</code> directory once the installer has finished.</li>
+<li>Set <code>security.session_key</code> to a long random value (<code>PA_SESSION_KEY</code>). Poweradmin shows super admins a warning while the shipped placeholder or a short key is in use.</li>
+<li>Keep <code>misc.display_errors = false</code>.</li>
+<li>Serve Poweradmin over HTTPS only and send <code>Strict-Transport-Security</code> from the web server or reverse proxy. Poweradmin itself does not send the header yet (<a href="https://github.com/poweradmin/poweradmin/issues/1872">#1872</a>).</li>
+<li>Behind a reverse proxy, list it in <code>security.trusted_proxies</code> so client addresses in logs and lockout counts are the real ones.</li>
+<li>Use <code>https://</code> for <code>pdns_api.url</code> when PowerDNS runs on another host, and keep the PowerDNS API port reachable from Poweradmin only.</li>
+<li>Turn on account lockout, MFA for administrators, password rules and audit logging (see the table below).</li>
+<li>Leave <code>api.basic_auth_enabled</code>, <code>api.docs_enabled</code> and <code>health.enabled</code> off unless you need them.</li>
+<li>Outside Docker, make <code>config/settings.php</code> readable by the web server user but not writable by it.</li>
+<li>For new DNSSEC keys use ECDSA P-256 or Ed25519, or RSA with 2048 bits (see <a href="../dnssec/#algorithms-key-sizes-and-key-lifetime">DNSSEC</a>).</li>
+</ul>
 <h2 id="requirements-reachable-by-configuration">Requirements reachable by configuration<a class="headerlink" href="#requirements-reachable-by-configuration" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
