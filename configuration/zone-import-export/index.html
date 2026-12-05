@@ -3086,6 +3086,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#record-targets-and-the-format-line-460-452-444" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Record targets and the format line (4.6.0, 4.5.2, 4.4.4)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#record-comments-v460" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -7664,6 +7675,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#record-targets-and-the-format-line-460-452-444" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Record targets and the format line (4.6.0, 4.5.2, 4.4.4)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#record-comments-v460" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -7833,6 +7855,15 @@ deleted (4.6.0, 4.5.2 and 4.4.4). If one of them is refused, for example invalid
 that conflicts with another record, the zone keeps its records for that name and type, and the file's
 records for it are counted as failed. Earlier versions deleted the set first, so one bad line in the
 file could leave the zone without those records.</p>
+<h3 id="record-targets-and-the-format-line-460-452-444">Record targets and the format line <em>(4.6.0, 4.5.2, 4.4.4)</em><a class="headerlink" href="#record-targets-and-the-format-line-460-452-444" title="Permanent link">&para;</a></h3>
+<p>The export writes the targets of ALIAS, SVCB, HTTPS and RP records as full names with a trailing
+dot, like CNAME and MX targets, and adds a <code>;; Format: 2</code> line to the file header. On import those
+targets are read like any other name in a zone file: a name without the trailing dot is relative
+to the zone (or to <code>$ORIGIN</code>).</p>
+<p>Files exported by earlier Poweradmin versions wrote these targets as full names without the dot.
+Zone Import recognises such a file by its header (a <code>;; Exported:</code> line and no <code>;; Format:</code> line)
+and keeps those targets as written, so an external ALIAS target such as <code>lb.example.net</code> is not
+turned into <code>lb.example.net.example.com</code>. Exports from other tools are read by the zone file rules.</p>
 <h3 id="record-comments-v460">Record Comments <em>(v4.6.0+)</em><a class="headerlink" href="#record-comments-v460" title="Permanent link">&para;</a></h3>
 <p>Zone files can carry Poweradmin record comments, so a zone keeps them when it is exported
 and imported again. Both directions need <code>interface.show_record_comments</code> enabled.</p>
