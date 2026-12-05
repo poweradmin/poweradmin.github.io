@@ -420,6 +420,29 @@ has not changed since, so loading its records is refused (API backend only).</p>
             </div>
                     <div class="row">
                 <div class="col-md-2 type">
+                    string|null
+                </div>
+                <div class="col-md-8">
+                    <a href="#method_nameLookupReason">nameLookupReason</a>(int $domainId, bool $readFailed = false)
+        
+                                            <p><p>Why this zone's records are looked up by name instead of listed in full, or null when they are
+listed or the server cannot read one RRset alone (before PowerDNS 5.0). Decided from cheap facts
+only, never by downloading the zone (API backend only).</p></p>                </div>
+                <div class="col-md-2"></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    void
+                </div>
+                <div class="col-md-8">
+                    <a href="#method_rememberUnlistable">rememberUnlistable</a>(int $domainId)
+        
+                                            <p><p>Remember for the session that this zone's full read failed, so the next views go straight to the
+lookup instead of repeating a read that costs the server gigabytes (API backend only).</p></p>                </div>
+                <div class="col-md-2"></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
                     bool
                 </div>
                 <div class="col-md-8">
@@ -479,6 +502,17 @@ unnecessary lookups; implementations must return is_missing_soa=false for SLAVE.
                     <a href="#method_getHeldZoneRecords">getHeldZoneRecords</a>(int $domainId, string $zoneName)
         
                                             <p><p>The records of a zone this request has already downloaded; never reads.</p></p>                </div>
+                <div class="col-md-2"></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    array|null
+                </div>
+                <div class="col-md-8">
+                    <a href="#method_readRecordsByName">readRecordsByName</a>(int $domainId, string $name, string|null $type = null)
+        
+                                            <p><p>Like getRecordsByName(), but null when the read itself failed, so a failure is not taken for
+a name that holds no records. The SQL backend never fails this way.</p></p>                </div>
                 <div class="col-md-2"></div>
             </div>
                     <div class="row">
@@ -2280,8 +2314,102 @@ has not changed since, so loading its records is refused (API backend only).</p>
 
             </div>
                     <div class="method-item">
-                    <h3 id="method_zoneHasRecords">
+                    <h3 id="method_nameLookupReason">
         <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Service/SqlDnsBackendProvider.php#L741">at line 741</a></div>
+        <code>                    string|null
+    <strong>nameLookupReason</strong>(int $domainId, bool $readFailed = false)
+        </code>
+    </h3>
+    <div class="details">    
+            
+    
+            
+
+        <div class="method-description">
+                            <p><p>Why this zone's records are looked up by name instead of listed in full, or null when they are
+listed or the server cannot read one RRset alone (before PowerDNS 5.0). Decided from cheap facts
+only, never by downloading the zone (API backend only).</p></p>                        
+        </div>
+        <div class="tags">
+                            <h4>Parameters</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td>int</td>
+                <td>$domainId</td>
+                <td></td>
+            </tr>
+                    <tr>
+                <td>bool</td>
+                <td>$readFailed</td>
+                <td><p>The full read of this view just failed, which offers the lookup for it</p></td>
+            </tr>
+            </table>
+
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td>string|null</td>
+            <td><p>One of the LOOKUP_* constants</p></td>
+        </tr>
+    </table>
+
+            
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
+                    <h3 id="method_rememberUnlistable">
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Service/SqlDnsBackendProvider.php#L746">at line 746</a></div>
+        <code>                    void
+    <strong>rememberUnlistable</strong>(int $domainId)
+        </code>
+    </h3>
+    <div class="details">    
+            
+    
+            
+
+        <div class="method-description">
+                            <p><p>Remember for the session that this zone's full read failed, so the next views go straight to the
+lookup instead of repeating a read that costs the server gigabytes (API backend only).</p></p>                        
+        </div>
+        <div class="tags">
+                            <h4>Parameters</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td>int</td>
+                <td>$domainId</td>
+                <td></td>
+            </tr>
+            </table>
+
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td>void</td>
+            <td></td>
+        </tr>
+    </table>
+
+            
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
+                    <h3 id="method_zoneHasRecords">
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Service/SqlDnsBackendProvider.php#L750">at line 750</a></div>
         <code>                    bool
     <strong>zoneHasRecords</strong>(int $domainId)
         </code>
@@ -2324,7 +2452,7 @@ has not changed since, so loading its records is refused (API backend only).</p>
             </div>
                     <div class="method-item">
                     <h3 id="method_countZoneRecords">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Service/SqlDnsBackendProvider.php#L746">at line 746</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Service/SqlDnsBackendProvider.php#L755">at line 755</a></div>
         <code>                    int|null
     <strong>countZoneRecords</strong>(int $domainId)
         </code>
@@ -2368,7 +2496,7 @@ downloading the whole zone</p></td>
             </div>
                     <div class="method-item">
                     <h3 id="method_getZoneSoaHealth">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Service/SqlDnsBackendProvider.php#L757">at line 757</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Service/SqlDnsBackendProvider.php#L766">at line 766</a></div>
         <code>                    array|null
     <strong>getZoneSoaHealth</strong>(string $zoneName, string $kind)
         </code>
@@ -2420,7 +2548,7 @@ previously-cached state instead of overwriting it with an inferred default.</p><
             </div>
                     <div class="method-item">
                     <h3 id="method_recordExists">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Service/SqlDnsBackendProvider.php#L791">at line 791</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Service/SqlDnsBackendProvider.php#L800">at line 800</a></div>
         <code>                    bool
     <strong>recordExists</strong>(int $domainId, string $name, string $type, string $content)
         </code>
@@ -2478,7 +2606,7 @@ previously-cached state instead of overwriting it with an inferred default.</p><
             </div>
                     <div class="method-item">
                     <h3 id="method_getRecordsByZoneId">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Service/SqlDnsBackendProvider.php#L802">at line 802</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Service/SqlDnsBackendProvider.php#L811">at line 811</a></div>
         <code>                    array
     <strong>getRecordsByZoneId</strong>(int $domainId, string|null $type = null)
         </code>
@@ -2526,7 +2654,7 @@ previously-cached state instead of overwriting it with an inferred default.</p><
             </div>
                     <div class="method-item">
                     <h3 id="method_getHeldZoneRecords">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Service/SqlDnsBackendProvider.php#L821">at line 821</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Service/SqlDnsBackendProvider.php#L830">at line 830</a></div>
         <code>                    array
     <strong>getHeldZoneRecords</strong>(int $domainId, string $zoneName)
         </code>
@@ -2573,8 +2701,62 @@ previously-cached state instead of overwriting it with an inferred default.</p><
 
             </div>
                     <div class="method-item">
+                    <h3 id="method_readRecordsByName">
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Service/SqlDnsBackendProvider.php#L835">at line 835</a></div>
+        <code>                    array|null
+    <strong>readRecordsByName</strong>(int $domainId, string $name, string|null $type = null)
+        </code>
+    </h3>
+    <div class="details">    
+            
+    
+            
+
+        <div class="method-description">
+                            <p><p>Like getRecordsByName(), but null when the read itself failed, so a failure is not taken for
+a name that holds no records. The SQL backend never fails this way.</p></p>                        
+        </div>
+        <div class="tags">
+                            <h4>Parameters</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td>int</td>
+                <td>$domainId</td>
+                <td></td>
+            </tr>
+                    <tr>
+                <td>string</td>
+                <td>$name</td>
+                <td></td>
+            </tr>
+                    <tr>
+                <td>string|null</td>
+                <td>$type</td>
+                <td></td>
+            </tr>
+            </table>
+
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td>array|null</td>
+            <td></td>
+        </tr>
+    </table>
+
+            
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
                     <h3 id="method_getRecordsByName">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Service/SqlDnsBackendProvider.php#L826">at line 826</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Service/SqlDnsBackendProvider.php#L840">at line 840</a></div>
         <code>                    array
     <strong>getRecordsByName</strong>(int $domainId, string $name, string|null $type = null)
         </code>
@@ -2627,7 +2809,7 @@ previously-cached state instead of overwriting it with an inferred default.</p><
             </div>
                     <div class="method-item">
                     <h3 id="method_findRecordsByName">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Service/SqlDnsBackendProvider.php#L848">at line 848</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Service/SqlDnsBackendProvider.php#L862">at line 862</a></div>
         <code>                    array
     <strong>findRecordsByName</strong>(string $name, string|null $type = null)
         </code>
@@ -2676,7 +2858,7 @@ specific zone that holds the name.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_findRecordsByContent">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Service/SqlDnsBackendProvider.php#L854">at line 854</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Service/SqlDnsBackendProvider.php#L868">at line 868</a></div>
         <code>                    array
     <strong>findRecordsByContent</strong>(string $content, string|null $type = null)
         </code>
@@ -2727,7 +2909,7 @@ missed record would let a check pass.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_findAllRecordsByContent">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Service/SqlDnsBackendProvider.php#L859">at line 859</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Service/SqlDnsBackendProvider.php#L873">at line 873</a></div>
         <code>                    array|null
     <strong>findAllRecordsByContent</strong>(string $content, string|null $type = null)
         </code>
@@ -2775,7 +2957,7 @@ missed record would let a check pass.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_findZoneRecordsByContent">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Service/SqlDnsBackendProvider.php#L864">at line 864</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Service/SqlDnsBackendProvider.php#L878">at line 878</a></div>
         <code>                    array|null
     <strong>findZoneRecordsByContent</strong>(int $domainId, string $content, string|null $type = null)
         </code>
@@ -2829,7 +3011,7 @@ by type; null when the backend could not see every match.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_getSOARecord">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Service/SqlDnsBackendProvider.php#L895">at line 895</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Service/SqlDnsBackendProvider.php#L909">at line 909</a></div>
         <code>                    string
     <strong>getSOARecord</strong>(int $domainId)
         </code>
@@ -2872,7 +3054,7 @@ by type; null when the backend could not see every match.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_getBestMatchingReverseZoneId">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Service/SqlDnsBackendProvider.php#L904">at line 904</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Service/SqlDnsBackendProvider.php#L918">at line 918</a></div>
         <code>                    int
     <strong>getBestMatchingReverseZoneId</strong>(string $reverseName)
         </code>
@@ -2915,7 +3097,7 @@ by type; null when the backend could not see every match.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_getZones">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Service/SqlDnsBackendProvider.php#L929">at line 929</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Service/SqlDnsBackendProvider.php#L943">at line 943</a></div>
         <code>                    array
     <strong>getZones</strong>(bool $withDnssec = true)
         </code>
@@ -2960,7 +3142,7 @@ avoid a per-zone lookup and report dnssec as false</p></td>
             </div>
                     <div class="method-item">
                     <h3 id="method_getZonesByIds">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Service/SqlDnsBackendProvider.php#L956">at line 956</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Service/SqlDnsBackendProvider.php#L970">at line 970</a></div>
         <code>                    array
     <strong>getZonesByIds</strong>(array $domainIds)
         </code>
@@ -3003,7 +3185,7 @@ avoid a per-zone lookup and report dnssec as false</p></td>
             </div>
                     <div class="method-item">
                     <h3 id="method_countZones">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Service/SqlDnsBackendProvider.php#L982">at line 982</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Service/SqlDnsBackendProvider.php#L996">at line 996</a></div>
         <code>                    int
     <strong>countZones</strong>()
         </code>
@@ -3036,7 +3218,7 @@ avoid a per-zone lookup and report dnssec as false</p></td>
             </div>
                     <div class="method-item">
                     <h3 id="method_countRecords">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Service/SqlDnsBackendProvider.php#L988">at line 988</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Service/SqlDnsBackendProvider.php#L1002">at line 1002</a></div>
         <code>                    int|null
     <strong>countRecords</strong>()
         </code>
@@ -3069,7 +3251,7 @@ avoid a per-zone lookup and report dnssec as false</p></td>
             </div>
                     <div class="method-item">
                     <h3 id="method_getZoneRecords">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Service/SqlDnsBackendProvider.php#L998">at line 998</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Service/SqlDnsBackendProvider.php#L1012">at line 1012</a></div>
         <code>                    array
     <strong>getZoneRecords</strong>(int $domainId, string $zoneName)
         </code>
@@ -3119,7 +3301,7 @@ ENT records (null/empty type) are excluded.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_searchDnsData">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Service/SqlDnsBackendProvider.php#L1031">at line 1031</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Service/SqlDnsBackendProvider.php#L1045">at line 1045</a></div>
         <code>                    array
     <strong>searchDnsData</strong>(string $query, string $objectType = &#039;all&#039;, int $max = 100)
         </code>
@@ -3174,7 +3356,7 @@ Poweradmin metadata (ownership, permissions).</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_addSupermaster">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Service/SqlDnsBackendProvider.php#L1099">at line 1099</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Service/SqlDnsBackendProvider.php#L1113">at line 1113</a></div>
         <code>                    bool
     <strong>addSupermaster</strong>(string $masterIp, string $nsName, string $account)
         </code>
@@ -3227,7 +3409,7 @@ Poweradmin metadata (ownership, permissions).</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_deleteSupermaster">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Service/SqlDnsBackendProvider.php#L1109">at line 1109</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Service/SqlDnsBackendProvider.php#L1123">at line 1123</a></div>
         <code>                    bool
     <strong>deleteSupermaster</strong>(string $masterIp, string $nsName)
         </code>
@@ -3275,7 +3457,7 @@ Poweradmin metadata (ownership, permissions).</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_getSupermasters">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Service/SqlDnsBackendProvider.php#L1119">at line 1119</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Service/SqlDnsBackendProvider.php#L1133">at line 1133</a></div>
         <code>                    array
     <strong>getSupermasters</strong>()
         </code>
@@ -3308,7 +3490,7 @@ Poweradmin metadata (ownership, permissions).</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_updateSupermaster">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Service/SqlDnsBackendProvider.php#L1137">at line 1137</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Service/SqlDnsBackendProvider.php#L1151">at line 1151</a></div>
         <code>                    bool
     <strong>updateSupermaster</strong>(string $oldMasterIp, string $oldNsName, string $newMasterIp, string $newNsName, string $account)
         </code>
@@ -3371,7 +3553,7 @@ Poweradmin metadata (ownership, permissions).</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_isApiBackend">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Service/SqlDnsBackendProvider.php#L1157">at line 1157</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Service/SqlDnsBackendProvider.php#L1171">at line 1171</a></div>
         <code>                    bool
     <strong>isApiBackend</strong>()
         </code>
@@ -3405,7 +3587,7 @@ updates, show notices about search limitations).</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_supportsLocalWriteTransaction">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Service/SqlDnsBackendProvider.php#L1162">at line 1162</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Service/SqlDnsBackendProvider.php#L1176">at line 1176</a></div>
         <code>                    bool
     <strong>supportsLocalWriteTransaction</strong>()
         </code>
@@ -3440,7 +3622,7 @@ the new ids, and an open transaction would hide those rows.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_recordIdsAreNumeric">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Service/SqlDnsBackendProvider.php#L1167">at line 1167</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Service/SqlDnsBackendProvider.php#L1181">at line 1181</a></div>
         <code>                    bool
     <strong>recordIdsAreNumeric</strong>()
         </code>
@@ -3474,7 +3656,7 @@ encoded composite keys (see RecordIdentifier) that do not fit an INT column.</p>
             </div>
                     <div class="method-item">
                     <h3 id="method_managesSoaRecord">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Service/SqlDnsBackendProvider.php#L1172">at line 1172</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Service/SqlDnsBackendProvider.php#L1186">at line 1186</a></div>
         <code>                    bool
     <strong>managesSoaRecord</strong>()
         </code>
@@ -3509,7 +3691,7 @@ whatever SOA Poweradmin writes.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_allocatesZoneIdsLocally">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Service/SqlDnsBackendProvider.php#L1177">at line 1177</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Service/SqlDnsBackendProvider.php#L1191">at line 1191</a></div>
         <code>                    bool
     <strong>allocatesZoneIdsLocally</strong>()
         </code>
@@ -3545,7 +3727,7 @@ domains.id, the caller adds the zones row and a zone without a domains row is st
             </div>
                     <div class="method-item">
                     <h3 id="method_providesSignedSerial">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Service/SqlDnsBackendProvider.php#L1182">at line 1182</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Service/SqlDnsBackendProvider.php#L1196">at line 1196</a></div>
         <code>                    bool
     <strong>providesSignedSerial</strong>()
         </code>
@@ -3579,7 +3761,7 @@ for the SQL backend, which only sees the stored SOA serial.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_supportsRecordCountSort">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Service/SqlDnsBackendProvider.php#L1187">at line 1187</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Service/SqlDnsBackendProvider.php#L1201">at line 1201</a></div>
         <code>                    bool
     <strong>supportsRecordCountSort</strong>()
         </code>
@@ -3614,7 +3796,7 @@ the rows already on screen.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_supportsGroupSort">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Service/SqlDnsBackendProvider.php#L1192">at line 1192</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Service/SqlDnsBackendProvider.php#L1206">at line 1206</a></div>
         <code>                    bool
     <strong>supportsGroupSort</strong>()
         </code>
@@ -3649,7 +3831,7 @@ PowerDNS and cannot join them.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_supportsZoneRetrieve">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Service/SqlDnsBackendProvider.php#L1197">at line 1197</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Service/SqlDnsBackendProvider.php#L1211">at line 1211</a></div>
         <code>                    bool
     <strong>supportsZoneRetrieve</strong>()
         </code>
@@ -3683,7 +3865,7 @@ configured. False otherwise, as there is no way to trigger a transfer.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_supportsZoneNotify">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Service/SqlDnsBackendProvider.php#L1202">at line 1202</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Service/SqlDnsBackendProvider.php#L1216">at line 1216</a></div>
         <code>                    bool
     <strong>supportsZoneNotify</strong>()
         </code>
@@ -3717,7 +3899,7 @@ configured. False otherwise, as there is no way to trigger a NOTIFY.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_syncsZoneListFromServer">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Service/SqlDnsBackendProvider.php#L1207">at line 1207</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Service/SqlDnsBackendProvider.php#L1221">at line 1221</a></div>
         <code>                    bool
     <strong>syncsZoneListFromServer</strong>()
         </code>
@@ -3751,7 +3933,7 @@ False for the SQL backend, where the domains table is the source itself.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_hasSoaEditApi">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Service/SqlDnsBackendProvider.php#L1212">at line 1212</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Service/SqlDnsBackendProvider.php#L1226">at line 1226</a></div>
         <code>                    bool
     <strong>hasSoaEditApi</strong>(int $domainId)
         </code>
@@ -3794,7 +3976,7 @@ False for the SQL backend, where the domains table is the source itself.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_setZoneSerialPolicy">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Service/SqlDnsBackendProvider.php#L1217">at line 1217</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Infrastructure/Service/SqlDnsBackendProvider.php#L1231">at line 1231</a></div>
         <code>                    bool
     <strong>setZoneSerialPolicy</strong>(int $domainId, string $zoneName, array $properties)
         </code>
@@ -3852,7 +4034,7 @@ matching domainmetadata rows.</p></p>
 
     
 </div><div id="footer">
-        Generated by <a href="https://github.com/code-lts/doctum">Doctum, a API Documentation generator and fork of Sami</a>.            <br/>Poweradmin 4.6.0, master branch, <a href="https://github.com/poweradmin/poweradmin/commit/4e9c170" rel="noreferrer" target="_blank">commit 4e9c170,</a> built 2026-12-05 12:48 UTC.</div></div>
+        Generated by <a href="https://github.com/code-lts/doctum">Doctum, a API Documentation generator and fork of Sami</a>.            <br/>Poweradmin 4.6.0, master branch, <a href="https://github.com/poweradmin/poweradmin/commit/afdbf1a" rel="noreferrer" target="_blank">commit afdbf1a,</a> built 2026-12-05 12:52 UTC.</div></div>
     </div>
     </body>
 

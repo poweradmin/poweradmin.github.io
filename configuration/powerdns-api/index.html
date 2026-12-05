@@ -2552,6 +2552,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#very-large-zones" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Very Large Zones (v4.6.0+)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#known-issue-backslash-escapes-on-powerdns-auth-51" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -7951,6 +7962,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#very-large-zones" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Very Large Zones (v4.6.0+)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#known-issue-backslash-escapes-on-powerdns-auth-51" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -8107,8 +8129,20 @@ installation is an open request, tracked in
 <tr>
 <td>pdns_api.timeout</td>
 <td>10</td>
-<td>PowerDNS API request timeout in seconds. GET requests are retried once on transient failures; writes are not retried.</td>
+<td>PowerDNS API request timeout in seconds. GET requests are retried once on a server error or a refused connection, never after a timeout; writes are not retried.</td>
 <td>4.4.0</td>
+</tr>
+<tr>
+<td>pdns_api.large_zones</td>
+<td>[]</td>
+<td>API backend: zones that always open on a name lookup instead of the full record list, e.g. <code>['rpz.example.com']</code>. Needs PowerDNS 5.0 or later. See <a href="#very-large-zones">Very Large Zones</a></td>
+<td>4.6.0</td>
+</tr>
+<tr>
+<td>pdns_api.large_zone_threshold</td>
+<td>0</td>
+<td>API backend: zones with more records than this open on a name lookup. Needs PowerDNS 5.2 to count records cheaply; <code>0</code> turns it off</td>
+<td>4.6.0</td>
 </tr>
 <tr>
 <td>dns.backend</td>
@@ -8325,6 +8359,31 @@ primaries), never the records of each zone, and runs at most once per 5 minutes 
 PowerDNS works out zone by zone and which makes the response slower on large servers. New zones are added in a single
 transaction. The zone list page reads the same response, so on servers with tens of thousands of zones, raise
 <code>pdns_api.timeout</code> (default 10 seconds) if the list or the sync times out.</p>
+<h3 id="very-large-zones">Very Large Zones <em>(v4.6.0+)</em><a class="headerlink" href="#very-large-zones" title="Permanent link">&para;</a></h3>
+<p>The PowerDNS API has no paging: listing a zone means PowerDNS builds the whole zone as one JSON answer.
+For a zone with a million records or more this takes tens of seconds and several gigabytes of memory in
+PowerDNS, more than a page view can wait for.</p>
+<p>In API backend mode Poweradmin avoids that read where it can. Duplicate checks, the DNSSEC state and the serial
+are read without downloading the zone, record counts are shown only when PowerDNS can give them cheaply, and a request that timed out is not sent again.
+A zone that PowerDNS could not deliver is remembered for 15 minutes in the user's session; its edit page then
+opens on a <strong>name lookup</strong> instead of the full list. Enter a record name (relative to the zone or complete)
+and optionally a type, and the matching records appear in the normal table, where they can be edited and deleted.</p>
+<p>To open a zone on the name lookup from the first view, without the one slow read that teaches Poweradmin it is
+too large, list it in <code>pdns_api.large_zones</code>:</p>
+<div class="language-php highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="x">'pdns_api' =&gt; [</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="x">    'large_zones' =&gt; ['rpz.example.com'],</span>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="x">],</span>
+</code></pre></div>
+<p>With PowerDNS 5.2 or later, <code>pdns_api.large_zone_threshold</code> does the same for every zone above a record count.
+Docker: <code>PA_PDNS_API_LARGE_ZONES</code> (comma-separated) and <code>PA_PDNS_API_LARGE_ZONE_THRESHOLD</code>.</p>
+<p>Notes:</p>
+<ul>
+<li>The name lookup needs PowerDNS 5.0 or later; older versions answer a one-name lookup by reading the whole zone.</li>
+<li>Writes still go through PowerDNS, which handles a change to a very large zone slowly (several seconds per
+  change for a zone of about two million records). Raise <code>pdns_api.timeout</code> if saves time out.</li>
+<li>The CNAME conflict check reports "cannot be checked" for such zones instead of reading them, and change
+  approval stores no zone snapshot when such a zone is deleted.</li>
+</ul>
 <h3 id="known-issue-backslash-escapes-on-powerdns-auth-51">Known Issue: Backslash Escapes on PowerDNS Auth 5.1<a class="headerlink" href="#known-issue-backslash-escapes-on-powerdns-auth-51" title="Permanent link">&para;</a></h3>
 <p>PowerDNS Auth 5.1.x removes one level of backslash escaping from record content written through
 its REST API (PowerDNS issue 18159). This affects API backend mode on every Poweradmin version
@@ -8358,7 +8417,7 @@ fail.</p>
 mode. They list the affected records and flag content you type that contains a backslash. The
 save still goes ahead.</p>
 <p>Until PowerDNS fixes this, edit these records with <code>pdnsutil</code>, for example:</p>
-<div class="language-bash highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>pdnsutil<span class="w"> </span>rrset<span class="w"> </span>replace<span class="w"> </span>example.com.<span class="w"> </span>txt.example.com.<span class="w"> </span>TXT<span class="w"> </span><span class="m">3600</span><span class="w"> </span><span class="s1">'"a\\b"'</span>
+<div class="language-bash highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>pdnsutil<span class="w"> </span>rrset<span class="w"> </span>replace<span class="w"> </span>example.com.<span class="w"> </span>txt.example.com.<span class="w"> </span>TXT<span class="w"> </span><span class="m">3600</span><span class="w"> </span><span class="s1">'"a\\b"'</span>
 </code></pre></div>
 <p>PowerDNS Auth 5.1.7 and earlier 5.1.x releases still have the bug. The fix is in 5.2.0, first released in 5.2.0-alpha1.</p>
 <h3 id="known-issue-lua-records-refused-on-powerdns-auth-51">Known Issue: LUA Records Refused on PowerDNS Auth 5.1<a class="headerlink" href="#known-issue-lua-records-refused-on-powerdns-auth-51" title="Permanent link">&para;</a></h3>
@@ -8373,7 +8432,7 @@ by the reason, for example "update of Lua records is not allowed". Creating a zo
 template fails with "Failed to create LUA record for zone: <reason>". Versions before 4.6.0 answer
 <code>500</code> with only the generic message (poweradmin/poweradmin#1779); the reason is in the Poweradmin
 log. To allow these writes, set this in <code>pdns.conf</code> and restart PowerDNS:</p>
-<div class="language-ini highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="na">enable-lua-record-updates</span><span class="o">=</span><span class="s">yes</span>
+<div class="language-ini highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="na">enable-lua-record-updates</span><span class="o">=</span><span class="s">yes</span>
 </code></pre></div>
 <h3 id="powerdns-5-views-and-view-variants-v452">PowerDNS 5 Views and View Variants <em>(v4.5.2+)</em><a class="headerlink" href="#powerdns-5-views-and-view-variants-v452" title="Permanent link">&para;</a></h3>
 <p>With PowerDNS Auth 5 on the LMDB backend and <code>views=yes</code>, a zone can have per-view variants named
@@ -8388,10 +8447,10 @@ zones (poweradmin/poweradmin#1786).</p>
 RRset was deleted. 5.1.5 deletes them together (PowerDNS pull request 18111).</p>
 <h3 id="docker">Docker<a class="headerlink" href="#docker" title="Permanent link">&para;</a></h3>
 <p>For Docker deployments, set the backend via environment variable:</p>
-<div class="language-yaml highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="nt">environment</span><span class="p">:</span>
-<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="w">  </span><span class="nt">PA_DNS_BACKEND</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">api</span>
-<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="w">  </span><span class="nt">PA_PDNS_API_URL</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">http://powerdns:8081</span>
-<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="w">  </span><span class="nt">PA_PDNS_API_KEY</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">your-api-key</span>
+<div class="language-yaml highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="nt">environment</span><span class="p">:</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="w">  </span><span class="nt">PA_DNS_BACKEND</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">api</span>
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="w">  </span><span class="nt">PA_PDNS_API_URL</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">http://powerdns:8081</span>
+<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="w">  </span><span class="nt">PA_PDNS_API_KEY</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">your-api-key</span>
 </code></pre></div>
 <p>Plain HTTP is fine here when both containers share a private Docker network. Use <code>https://</code> if the URL crosses a network.</p>
 <h2 id="security-considerations">Security Considerations<a class="headerlink" href="#security-considerations" title="Permanent link">&para;</a></h2>
