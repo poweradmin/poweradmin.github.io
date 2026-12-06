@@ -2620,6 +2620,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#kx-records" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        KX records
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -7707,6 +7718,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#kx-records" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        KX records
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -7990,6 +8012,31 @@ saved as <code>1 svc.example.com. alpn=h2</code>. SQL mode stores the target as 
 ignores for AFSDB, so those records could not be served (SQL mode) or saved (API backend mode).
 A hostname entered on its own still works and takes the subtype from the priority field, or 1.
 A record saved the old way is repaired when you edit it.</p>
+<h3 id="kx-records">KX records<a class="headerlink" href="#kx-records" title="Permanent link">&para;</a></h3>
+<p>The content of a <code>KX</code> record is the preference followed by the key exchanger's hostname:</p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Type</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>example.com</code></td>
+<td><code>KX</code></td>
+<td><code>10 kx.example.com</code></td>
+</tr>
+</tbody>
+</table>
+<p>Until 4.6.0, 4.5.2, 4.4.4, 4.3.8 and 4.2.9 Poweradmin stored the preference in the priority field,
+which the PowerDNS SQL backends ignore for KX, so in SQL mode PowerDNS could not read those records and
+<code>pdnsutil check-zone</code> reported them. A hostname entered on its own still works and takes the preference
+from the priority field, or 10; write a preference of 0 in the content as <code>0 kx.example.com</code>. A record
+saved the old way is repaired when you edit it. The API returns KX content as <code>10 kx.example.com</code> with
+priority 0, like AFSDB. With the Terraform provider, write the preference in <code>content</code>, or update the
+provider to a release that also accepts it in <code>priority</code>.</p>
 <h2 id="customizing-domain-forward-zone-record-types">Customizing Domain (Forward) Zone Record Types<a class="headerlink" href="#customizing-domain-forward-zone-record-types" title="Permanent link">&para;</a></h2>
 <p>To customize which record types are available when editing forward zones:</p>
 <div class="language-php highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="x">'domain_record_types' =&gt; ['A', 'AAAA', 'CNAME', 'MX', 'NS', 'SOA', 'TXT', 'SRV', 'CAA'],</span>
