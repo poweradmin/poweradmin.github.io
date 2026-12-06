@@ -156,6 +156,17 @@
             </div>
                     <div class="row">
                 <div class="col-md-2 type">
+                    static&nbsp;string
+                </div>
+                <div class="col-md-8">
+                    <a href="#method_vacatedForm">vacatedForm</a>(string $type, string $content, int $prio)
+        
+                                            <p><p>How a record a save moves away is held in the vacated set: its content, and for MX, SRV
+and KX its priority too, since a move to another priority also frees the old record.</p></p>                </div>
+                <div class="col-md-2"></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
                     static&nbsp;bool
                 </div>
                 <div class="col-md-8">
@@ -247,6 +258,18 @@ record that passes and really moves goes into the vacated set of the real writes
                     <a href="#method_deleteRecord">deleteRecord</a>(int|string $rid, bool $finalizeZone = true, bool $dryRun = false)
         
                                             <p><p>Delete a record by a given record id</p></p>                </div>
+                <div class="col-md-2"></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    array
+                </div>
+                <div class="col-md-8">
+                    <a href="#method_replaceRRSet">replaceRRSet</a>(int $zoneId, string $name, string $type, int $ttl, array $existing, array $records)
+        
+                                            <p><p>Replace a name's records of one type with one backend write, so a refused write leaves the
+stored set as it was. Runs the delete checks on every stored record and the add checks on
+every new one first. No serial bump or rectify: the caller does those once.</p></p>                </div>
                 <div class="col-md-2"></div>
             </div>
                     <div class="row">
@@ -381,8 +404,62 @@ itself.</p></p>                </div>
 
             </div>
                     <div class="method-item">
+                    <h3 id="method_vacatedForm">
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Domain/Service/Dns/RecordManager.php#L215">at line 215</a></div>
+        <code>        static            string
+    <strong>vacatedForm</strong>(string $type, string $content, int $prio)
+        </code>
+    </h3>
+    <div class="details">    
+            
+    
+            
+
+        <div class="method-description">
+                            <p><p>How a record a save moves away is held in the vacated set: its content, and for MX, SRV
+and KX its priority too, since a move to another priority also frees the old record.</p></p>                        
+        </div>
+        <div class="tags">
+                            <h4>Parameters</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td>string</td>
+                <td>$type</td>
+                <td></td>
+            </tr>
+                    <tr>
+                <td>string</td>
+                <td>$content</td>
+                <td></td>
+            </tr>
+                    <tr>
+                <td>int</td>
+                <td>$prio</td>
+                <td></td>
+            </tr>
+            </table>
+
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td>string</td>
+            <td></td>
+        </tr>
+    </table>
+
+            
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
                     <h3 id="method_sameContent">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Domain/Service/Dns/RecordManager.php#L231">at line 231</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Domain/Service/Dns/RecordManager.php#L260">at line 260</a></div>
         <code>        static            bool
     <strong>sameContent</strong>(string $type, string $content, string $stored)
         </code>
@@ -436,7 +513,7 @@ itself.</p></p>                </div>
             </div>
                     <div class="method-item">
                     <h3 id="method_addRecord">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Domain/Service/Dns/RecordManager.php#L299">at line 299</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Domain/Service/Dns/RecordManager.php#L328">at line 328</a></div>
         <code>                    bool
     <strong>addRecord</strong>(int $zone_id, string $name, string $type, string $content, int $ttl, mixed $prio)
         </code>
@@ -504,7 +581,7 @@ itself.</p></p>                </div>
             </div>
                     <div class="method-item">
                     <h3 id="method_addRecordGetId">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Domain/Service/Dns/RecordManager.php#L324">at line 324</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Domain/Service/Dns/RecordManager.php#L353">at line 353</a></div>
         <code>                    <a href="../../../../Poweradmin/Domain/Service/Dns/RecordWriteResult.html"><abbr title="Poweradmin\Domain\Service\Dns\RecordWriteResult">RecordWriteResult</abbr></a>
     <strong>addRecordGetId</strong>(int $zone_id, string $name, string $type, string $content, int $ttl, mixed $prio, int $disabled = 0, bool $finalizeZone = true, array|null $comment = null, bool $dryRun = false, array $vacated = [], array $storedContents = [])
         </code>
@@ -606,7 +683,7 @@ keeping one passes the configured type lists</p></td>
             </div>
                     <div class="method-item">
                     <h3 id="method_cleanBackendReason">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Domain/Service/Dns/RecordManager.php#L483">at line 483</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Domain/Service/Dns/RecordManager.php#L530">at line 530</a></div>
         <code>        static            string|null
     <strong>cleanBackendReason</strong>(string $reason)
         </code>
@@ -649,7 +726,7 @@ keeping one passes the configured type lists</p></td>
             </div>
                     <div class="method-item">
                     <h3 id="method_backendFailureMessage">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Domain/Service/Dns/RecordManager.php#L498">at line 498</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Domain/Service/Dns/RecordManager.php#L545">at line 545</a></div>
         <code>        static            string
     <strong>backendFailureMessage</strong>(string $message, string|null $reason)
         </code>
@@ -699,7 +776,7 @@ control characters and capped; the caller escapes it on output like any message.
             </div>
                     <div class="method-item">
                     <h3 id="method_recordFieldsDiffer">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Domain/Service/Dns/RecordManager.php#L518">at line 518</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Domain/Service/Dns/RecordManager.php#L565">at line 565</a></div>
         <code>        static            bool
     <strong>recordFieldsDiffer</strong>(array $before, array $after)
         </code>
@@ -747,7 +824,7 @@ control characters and capped; the caller escapes it on output like any message.
             </div>
                     <div class="method-item">
                     <h3 id="method_editRecord">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Domain/Service/Dns/RecordManager.php#L538">at line 538</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Domain/Service/Dns/RecordManager.php#L585">at line 585</a></div>
         <code>                    <a href="../../../../Poweradmin/Domain/Service/Dns/RecordWriteResult.html"><abbr title="Poweradmin\Domain\Service\Dns\RecordWriteResult">RecordWriteResult</abbr></a>
     <strong>editRecord</strong>(array $record, bool $finalizeZone = true, array|null $comment = null, bool $dryRun = false, array $vacated = [])
         </code>
@@ -788,10 +865,10 @@ store with the record where the backend keeps them together</p></td>
                     <tr>
                 <td>array</td>
                 <td>$vacated</td>
-                <td><p>Stored content by record id of the records the same
-save moves to another name, type or content, as
-previewEdit() reports it. A sibling still holding that
-content is not counted as a copy, so a swap or rotation
+                <td><p>RecordManager::vacatedForm() of the records the same save
+moves to another name, type, content or priority, by id,
+as previewEdit() reports them. A sibling still holding that
+record is not counted as a copy, so a swap or rotation
 passes; the API backend ignores it. The caller must run
 the writes in one transaction and roll back on any refusal.</p></td>
             </tr>
@@ -816,7 +893,7 @@ the writes in one transaction and roll back on any refusal.</p></td>
             </div>
                     <div class="method-item">
                     <h3 id="method_previewEdit">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Domain/Service/Dns/RecordManager.php#L543">at line 543</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Domain/Service/Dns/RecordManager.php#L590">at line 590</a></div>
         <code>                    <a href="../../../../Poweradmin/Domain/Service/Dns/RecordWriteResult.html"><abbr title="Poweradmin\Domain\Service\Dns\RecordWriteResult">RecordWriteResult</abbr></a>
     <strong>previewEdit</strong>(array $record)
         </code>
@@ -848,8 +925,8 @@ record that passes and really moves goes into the vacated set of the real writes
                     <table class="table table-condensed">
         <tr>
             <td><a href="../../../../Poweradmin/Domain/Service/Dns/RecordWriteResult.html"><abbr title="Poweradmin\Domain\Service\Dns\RecordWriteResult">RecordWriteResult</abbr></a></td>
-            <td><p>On success, vacates holds the stored name, type and content the
-record leaves (null when it stays) and key its validated ones</p></td>
+            <td><p>On success, vacates holds the stored name, type, content and priority
+the record leaves (null when it stays) and key its validated ones</p></td>
         </tr>
     </table>
 
@@ -862,7 +939,7 @@ record leaves (null when it stays) and key its validated ones</p></td>
             </div>
                     <div class="method-item">
                     <h3 id="method_deleteRecord">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Domain/Service/Dns/RecordManager.php#L712">at line 712</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Domain/Service/Dns/RecordManager.php#L762">at line 762</a></div>
         <code>                    <a href="../../../../Poweradmin/Domain/Service/Dns/RecordWriteResult.html"><abbr title="Poweradmin\Domain\Service\Dns\RecordWriteResult">RecordWriteResult</abbr></a>
     <strong>deleteRecord</strong>(int|string $rid, bool $finalizeZone = true, bool $dryRun = false)
         </code>
@@ -914,8 +991,79 @@ record leaves (null when it stays) and key its validated ones</p></td>
 
             </div>
                     <div class="method-item">
+                    <h3 id="method_replaceRRSet">
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Domain/Service/Dns/RecordManager.php#L852">at line 852</a></div>
+        <code>                    array
+    <strong>replaceRRSet</strong>(int $zoneId, string $name, string $type, int $ttl, array $existing, array $records)
+        </code>
+    </h3>
+    <div class="details">    
+            
+    
+            
+
+        <div class="method-description">
+                            <p><p>Replace a name's records of one type with one backend write, so a refused write leaves the
+stored set as it was. Runs the delete checks on every stored record and the add checks on
+every new one first. No serial bump or rectify: the caller does those once.</p></p>                        
+        </div>
+        <div class="tags">
+                            <h4>Parameters</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td>int</td>
+                <td>$zoneId</td>
+                <td></td>
+            </tr>
+                    <tr>
+                <td>string</td>
+                <td>$name</td>
+                <td></td>
+            </tr>
+                    <tr>
+                <td>string</td>
+                <td>$type</td>
+                <td></td>
+            </tr>
+                    <tr>
+                <td>int</td>
+                <td>$ttl</td>
+                <td></td>
+            </tr>
+                    <tr>
+                <td>array</td>
+                <td>$existing</td>
+                <td><p>The stored records of the set, as getRRSetRecords() returns them</p></td>
+            </tr>
+                    <tr>
+                <td>array</td>
+                <td>$records</td>
+                <td><p>The new set</p></td>
+            </tr>
+            </table>
+
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td>array</td>
+            <td><p>The outcome, the
+content of the record it was refused for (null when no single record is to blame), and the new ids</p></td>
+        </tr>
+    </table>
+
+            
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
                     <h3 id="method_finalizeZone">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Domain/Service/Dns/RecordManager.php#L777">at line 777</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Domain/Service/Dns/RecordManager.php#L919">at line 919</a></div>
         <code>                    void
     <strong>finalizeZone</strong>(int $zoneId, bool $bumpSerial = true, bool $rrsetWritten = true)
         </code>
@@ -974,7 +1122,7 @@ itself.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_editZoneComment">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Domain/Service/Dns/RecordManager.php#L799">at line 799</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Domain/Service/Dns/RecordManager.php#L941">at line 941</a></div>
         <code>                    <a href="../../../../Poweradmin/Domain/Service/Dns/RecordWriteResult.html"><abbr title="Poweradmin\Domain\Service\Dns\RecordWriteResult">RecordWriteResult</abbr></a>
     <strong>editZoneComment</strong>(int $zone_id, string $comment)
         </code>
@@ -1024,7 +1172,7 @@ itself.</p></p>
 
     
 </div><div id="footer">
-        Generated by <a href="https://github.com/code-lts/doctum">Doctum, a API Documentation generator and fork of Sami</a>.            <br/>Poweradmin 4.6.0, master branch, <a href="https://github.com/poweradmin/poweradmin/commit/3619801" rel="noreferrer" target="_blank">commit 3619801,</a> built 2026-12-05 14:50 UTC.</div></div>
+        Generated by <a href="https://github.com/code-lts/doctum">Doctum, a API Documentation generator and fork of Sami</a>.            <br/>Poweradmin 4.6.0, master branch, <a href="https://github.com/poweradmin/poweradmin/commit/ce75ef1" rel="noreferrer" target="_blank">commit ce75ef1,</a> built 2026-12-06 07:59 UTC.</div></div>
     </div>
     </body>
 

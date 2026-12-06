@@ -153,6 +153,18 @@
             </div>
                     <div class="row">
                 <div class="col-md-2 type">
+                    array|null
+                </div>
+                <div class="col-md-8">
+                    <a href="#method_replaceRRSet">replaceRRSet</a>(int $domainId, string $name, string $type, int $ttl, array $records, int|null $checkedCount = null)
+        
+                                            <p><p>Replace every record of one name and type with $records in one write. The API backend
+sends one RRset REPLACE, which PowerDNS applies whole or not at all, and clears the RRset
+comment as deleting the set did; the SQL backend deletes and inserts in the caller's transaction.</p></p>                </div>
+                <div class="col-md-2"></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
                     bool
                 </div>
                 <div class="col-md-8">
@@ -491,8 +503,79 @@ comments untouched, empty content clears them. SQL mode ignores it.</p></td>
 
             </div>
                     <div class="method-item">
+                    <h3 id="method_replaceRRSet">
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Domain/Port/RecordWriteBackendInterface.php#L102">at line 102</a></div>
+        <code>                    array|null
+    <strong>replaceRRSet</strong>(int $domainId, string $name, string $type, int $ttl, array $records, int|null $checkedCount = null)
+        </code>
+    </h3>
+    <div class="details">    
+            
+    
+            
+
+        <div class="method-description">
+                            <p><p>Replace every record of one name and type with $records in one write. The API backend
+sends one RRset REPLACE, which PowerDNS applies whole or not at all, and clears the RRset
+comment as deleting the set did; the SQL backend deletes and inserts in the caller's transaction.</p></p>                        
+        </div>
+        <div class="tags">
+                            <h4>Parameters</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td>int</td>
+                <td>$domainId</td>
+                <td></td>
+            </tr>
+                    <tr>
+                <td>string</td>
+                <td>$name</td>
+                <td></td>
+            </tr>
+                    <tr>
+                <td>string</td>
+                <td>$type</td>
+                <td></td>
+            </tr>
+                    <tr>
+                <td>int</td>
+                <td>$ttl</td>
+                <td></td>
+            </tr>
+                    <tr>
+                <td>array</td>
+                <td>$records</td>
+                <td><p>Validated records</p></td>
+            </tr>
+                    <tr>
+                <td>int|null</td>
+                <td>$checkedCount</td>
+                <td><p>How many stored records the caller read and checked; the API backend
+refuses when the set it reads now differs in size or cannot be read</p></td>
+            </tr>
+            </table>
+
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td>array|null</td>
+            <td><p>The new record IDs in the order given, or null on failure</p></td>
+        </tr>
+    </table>
+
+            
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
                     <h3 id="method_deleteRecord">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Domain/Port/RecordWriteBackendInterface.php#L98">at line 98</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Domain/Port/RecordWriteBackendInterface.php#L110">at line 110</a></div>
         <code>                    bool
     <strong>deleteRecord</strong>(int|string $recordId)
         </code>
@@ -535,7 +618,7 @@ comments untouched, empty content clears them. SQL mode ignores it.</p></td>
             </div>
                     <div class="method-item">
                     <h3 id="method_replaceSoaContent">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Domain/Port/RecordWriteBackendInterface.php#L108">at line 108</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Domain/Port/RecordWriteBackendInterface.php#L120">at line 120</a></div>
         <code>                    bool
     <strong>replaceSoaContent</strong>(int $zoneId, string $content)
         </code>
@@ -584,7 +667,7 @@ TTL; the API backend rewrites the whole RRset with the configured dns.ttl.</p></
             </div>
                     <div class="method-item">
                     <h3 id="method_rewriteSoaContent">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Domain/Port/RecordWriteBackendInterface.php#L119">at line 119</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Domain/Port/RecordWriteBackendInterface.php#L131">at line 131</a></div>
         <code>                    bool
     <strong>rewriteSoaContent</strong>(int $zoneId, callable $change)
         </code>
@@ -636,7 +719,7 @@ SOA row for it; the API backend reads and rewrites the RRset.</p></p>
 
     
 </div><div id="footer">
-        Generated by <a href="https://github.com/code-lts/doctum">Doctum, a API Documentation generator and fork of Sami</a>.            <br/>Poweradmin 4.6.0, master branch, <a href="https://github.com/poweradmin/poweradmin/commit/3619801" rel="noreferrer" target="_blank">commit 3619801,</a> built 2026-12-05 14:50 UTC.</div></div>
+        Generated by <a href="https://github.com/code-lts/doctum">Doctum, a API Documentation generator and fork of Sami</a>.            <br/>Poweradmin 4.6.0, master branch, <a href="https://github.com/poweradmin/poweradmin/commit/ce75ef1" rel="noreferrer" target="_blank">commit ce75ef1,</a> built 2026-12-06 07:59 UTC.</div></div>
     </div>
     </body>
 

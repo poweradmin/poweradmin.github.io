@@ -136,7 +136,7 @@
                     bool
                 </div>
                 <div class="col-md-8">
-                    <a href="#method_recordExists">recordExists</a>(int $domainId, string $name, string $type, string $content)
+                    <a href="#method_recordExists">recordExists</a>(int $domainId, string $name, string $type, string $content, int|null $prio = null)
         
                                             <p><p>Check if a record with given attributes exists.</p></p>                </div>
                 <div class="col-md-2"></div>
@@ -224,6 +224,17 @@ missed record would let a check pass.</p></p>                </div>
         
                                             <p><p>The records of one zone whose content equals the given value, optionally filtered
 by type; null when the backend could not see every match.</p></p>                </div>
+                <div class="col-md-2"></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    bool
+                </div>
+                <div class="col-md-8">
+                    <a href="#method_lastContentSearchFailed">lastContentSearchFailed</a>()
+        
+                                            <p><p>Whether the last findAllRecordsByContent() or findZoneRecordsByContent() returned null because
+PowerDNS failed to answer, rather than because too many records match.</p></p>                </div>
                 <div class="col-md-2"></div>
             </div>
                     <div class="row">
@@ -340,9 +351,9 @@ by type; null when the backend could not see every match.</p></p>               
             </div>
                     <div class="method-item">
                     <h3 id="method_recordExists">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Domain/Port/RecordReadBackendInterface.php#L55">at line 55</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Domain/Port/RecordReadBackendInterface.php#L56">at line 56</a></div>
         <code>                    bool
-    <strong>recordExists</strong>(int $domainId, string $name, string $type, string $content)
+    <strong>recordExists</strong>(int $domainId, string $name, string $type, string $content, int|null $prio = null)
         </code>
     </h3>
     <div class="details">    
@@ -377,6 +388,11 @@ by type; null when the backend could not see every match.</p></p>               
                 <td>$content</td>
                 <td><p>Record content</p></td>
             </tr>
+                    <tr>
+                <td>int|null</td>
+                <td>$prio</td>
+                <td><p>For MX, SRV and KX only a record at this priority counts; null matches any</p></td>
+            </tr>
             </table>
 
             
@@ -398,7 +414,7 @@ by type; null when the backend could not see every match.</p></p>               
             </div>
                     <div class="method-item">
                     <h3 id="method_getRecordsByZoneId">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Domain/Port/RecordReadBackendInterface.php#L64">at line 64</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Domain/Port/RecordReadBackendInterface.php#L65">at line 65</a></div>
         <code>                    array
     <strong>getRecordsByZoneId</strong>(int $domainId, string|null $type = null)
         </code>
@@ -446,7 +462,7 @@ by type; null when the backend could not see every match.</p></p>               
             </div>
                     <div class="method-item">
                     <h3 id="method_getRecordsByName">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Domain/Port/RecordReadBackendInterface.php#L76">at line 76</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Domain/Port/RecordReadBackendInterface.php#L77">at line 77</a></div>
         <code>                    array
     <strong>getRecordsByName</strong>(int $domainId, string $name, string|null $type = null)
         </code>
@@ -499,7 +515,7 @@ by type; null when the backend could not see every match.</p></p>               
             </div>
                     <div class="method-item">
                     <h3 id="method_readRecordsByName">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Domain/Port/RecordReadBackendInterface.php#L84">at line 84</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Domain/Port/RecordReadBackendInterface.php#L85">at line 85</a></div>
         <code>                    array|null
     <strong>readRecordsByName</strong>(int $domainId, string $name, string|null $type = null)
         </code>
@@ -553,7 +569,7 @@ a name that holds no records. The SQL backend never fails this way.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_getHeldZoneRecords">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Domain/Port/RecordReadBackendInterface.php#L92">at line 92</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Domain/Port/RecordReadBackendInterface.php#L93">at line 93</a></div>
         <code>                    array
     <strong>getHeldZoneRecords</strong>(int $domainId, string $zoneName)
         </code>
@@ -601,7 +617,7 @@ a name that holds no records. The SQL backend never fails this way.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_findRecordsByName">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Domain/Port/RecordReadBackendInterface.php#L104">at line 104</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Domain/Port/RecordReadBackendInterface.php#L105">at line 105</a></div>
         <code>                    array
     <strong>findRecordsByName</strong>(string $name, string|null $type = null)
         </code>
@@ -650,7 +666,7 @@ specific zone that holds the name.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_findRecordsByContent">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Domain/Port/RecordReadBackendInterface.php#L116">at line 116</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Domain/Port/RecordReadBackendInterface.php#L117">at line 117</a></div>
         <code>                    array
     <strong>findRecordsByContent</strong>(string $content, string|null $type = null)
         </code>
@@ -701,7 +717,7 @@ missed record would let a check pass.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_findAllRecordsByContent">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Domain/Port/RecordReadBackendInterface.php#L125">at line 125</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Domain/Port/RecordReadBackendInterface.php#L126">at line 126</a></div>
         <code>                    array|null
     <strong>findAllRecordsByContent</strong>(string $content, string|null $type = null)
         </code>
@@ -749,7 +765,7 @@ missed record would let a check pass.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_findZoneRecordsByContent">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Domain/Port/RecordReadBackendInterface.php#L136">at line 136</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Domain/Port/RecordReadBackendInterface.php#L137">at line 137</a></div>
         <code>                    array|null
     <strong>findZoneRecordsByContent</strong>(int $domainId, string $content, string|null $type = null)
         </code>
@@ -802,8 +818,42 @@ by type; null when the backend could not see every match.</p></p>
 
             </div>
                     <div class="method-item">
+                    <h3 id="method_lastContentSearchFailed">
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Domain/Port/RecordReadBackendInterface.php#L143">at line 143</a></div>
+        <code>                    bool
+    <strong>lastContentSearchFailed</strong>()
+        </code>
+    </h3>
+    <div class="details">    
+            
+    
+            
+
+        <div class="method-description">
+                            <p><p>Whether the last findAllRecordsByContent() or findZoneRecordsByContent() returned null because
+PowerDNS failed to answer, rather than because too many records match.</p></p>                        
+        </div>
+        <div class="tags">
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td>bool</td>
+            <td></td>
+        </tr>
+    </table>
+
+            
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
                     <h3 id="method_getSOARecord">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Domain/Port/RecordReadBackendInterface.php#L144">at line 144</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Domain/Port/RecordReadBackendInterface.php#L151">at line 151</a></div>
         <code>                    string
     <strong>getSOARecord</strong>(int $domainId)
         </code>
@@ -846,7 +896,7 @@ by type; null when the backend could not see every match.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_getZoneRecords">
-        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Domain/Port/RecordReadBackendInterface.php#L157">at line 157</a></div>
+        <div class="location"><a href="https://github.com/poweradmin/poweradmin/blob/master/lib/Domain/Port/RecordReadBackendInterface.php#L164">at line 164</a></div>
         <code>                    array
     <strong>getZoneRecords</strong>(int $domainId, string $zoneName)
         </code>
@@ -898,7 +948,7 @@ ENT records (null/empty type) are excluded.</p></p>
 
     
 </div><div id="footer">
-        Generated by <a href="https://github.com/code-lts/doctum">Doctum, a API Documentation generator and fork of Sami</a>.            <br/>Poweradmin 4.6.0, master branch, <a href="https://github.com/poweradmin/poweradmin/commit/3619801" rel="noreferrer" target="_blank">commit 3619801,</a> built 2026-12-05 14:50 UTC.</div></div>
+        Generated by <a href="https://github.com/code-lts/doctum">Doctum, a API Documentation generator and fork of Sami</a>.            <br/>Poweradmin 4.6.0, master branch, <a href="https://github.com/poweradmin/poweradmin/commit/ce75ef1" rel="noreferrer" target="_blank">commit ce75ef1,</a> built 2026-12-06 07:59 UTC.</div></div>
     </div>
     </body>
 
