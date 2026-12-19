@@ -8422,6 +8422,10 @@ later, and on 5.2.0 and later, it is hidden.</p>
 <div class="language-bash highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>pdnsutil<span class="w"> </span>rrset<span class="w"> </span>replace<span class="w"> </span>example.com.<span class="w"> </span>txt.example.com.<span class="w"> </span>TXT<span class="w"> </span><span class="m">3600</span><span class="w"> </span><span class="s1">'"a\\b"'</span>
 </code></pre></div>
 <p>PowerDNS Auth 5.1.7 and earlier 5.1.x releases still have the bug. The fix is in 5.1.8 and 5.2.0.</p>
+<p>A related problem remains open in 5.1.8 and 5.2.0-alpha2 (PowerDNS issue 18526). The API alters
+or refuses escaped dots (<code>\.</code>) and <code>\032</code> in record content such as RP, SOA RNAME and PTR records.
+PowerDNS 4.9 and 5.0 are not affected. Poweradmin shows no warning for this one. In API backend
+mode, edit such records with <code>pdnsutil</code> until PowerDNS fixes it.</p>
 <h3 id="known-issue-lua-records-refused-on-powerdns-auth-51">Known Issue: LUA Records Refused on PowerDNS Auth 5.1<a class="headerlink" href="#known-issue-lua-records-refused-on-powerdns-auth-51" title="Permanent link">&para;</a></h3>
 <p>PowerDNS Auth 5.1.0 added <code>enable-lua-record-updates</code>, which defaults to <code>no</code>. While it is off,
 PowerDNS refuses to create, update or delete LUA records over its REST API (and through AXFR and
