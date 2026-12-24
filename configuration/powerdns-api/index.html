@@ -8198,6 +8198,12 @@ type and uptime, and the connectivity of each configured autoprimary. It is show
 <code>interface.show_pdns_status</code> is <code>true</code>. Administrators can always open it; since v4.5.0 other
 users need the <code>server_status_view</code> permission, which makes a dedicated monitoring account
 possible without administrator rights.</p>
+<p>Since v4.6.0 the page and the dashboard also show PowerDNS's own security status. A yellow warning
+means an upgrade is recommended for security reasons, a red one that the running version has a known
+security problem and must be upgraded. Both name the running version, and go away once PowerDNS no
+longer reports a problem. The dashboard warning follows the same setting and permission as the page.
+No warning is shown when PowerDNS has no security data, for example because <code>security-poll-suffix</code>
+is empty in <code>pdns.conf</code>, so its absence does not prove the version is safe.</p>
 <p>The same data is available to monitoring systems as <code>GET /api/v2/server/status</code>, which uses
 Poweradmin's API keys and permissions instead of the PowerDNS API key. See
 <a href="../../api/endpoints/#server-status-v450">API Endpoints</a>.</p>
