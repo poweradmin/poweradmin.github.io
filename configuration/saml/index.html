@@ -2504,6 +2504,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#install-ext-gmp-for-saml" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Install ext-gmp for SAML
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#https-for-the-acs-url-v460" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -7885,6 +7896,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#install-ext-gmp-for-saml" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Install ext-gmp for SAML
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#https-for-the-acs-url-v460" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -8318,6 +8340,8 @@
 <p>From 4.5.2 and 4.6.0 these advertised URLs are also what an incoming message is checked against: a response must have been sent to the ACS URL, and a logout request to the SLS URL. Earlier versions rebuilt the expected URL from the request PHP received, so a port mapping or proxy in front of PHP made every response fail (see <a href="#response-received-at-the-wrong-url">Response "received at" the wrong URL</a>).</p>
 <p><code>interface.base_url</code> is also still accepted as a source for the derived SP URLs. It is a legacy fallback kept so that installs which set it by hand are not broken; prefer <code>interface.application_url</code> for new configuration.</p>
 <p>Earlier versions derived the host from the web server's <code>SERVER_NAME</code> when this was empty. That fallback was removed in 4.2.6, 4.3.5, 4.4.1 and 4.5.0; on earlier releases of those lines the host is still derived from the request. After the removal: under the official Docker image (FrankenPHP/Caddy) and under Apache's default <code>UseCanonicalName Off</code>, <code>SERVER_NAME</code> comes from the client's <code>Host</code> header, so a forged header could advertise an attacker's ACS URL to an IdP that consumes SP metadata dynamically.</p>
+<h3 id="install-ext-gmp-for-saml">Install <code>ext-gmp</code> for SAML<a class="headerlink" href="#install-ext-gmp-for-saml" title="Permanent link">&para;</a></h3>
+<p>The PHP <code>gmp</code> extension is optional but recommended when SAML is on. The signature code behind SAML (phpseclib, through xmlseclibs) does its big-number work in GMP when it is loaded. Without it, a signed message that embeds a certificate can take much longer to process, which a hostile sender could use to tie up PHP workers. With <code>gmp</code> loaded the cost is negligible. The official Docker image includes it from 4.2.9, 4.3.8, 4.4.4, 4.5.2 and 4.6.0.</p>
 <h3 id="https-for-the-acs-url-v460">HTTPS for the ACS URL <em>(v4.6.0+)</em><a class="headerlink" href="#https-for-the-acs-url-v460" title="Permanent link">&para;</a></h3>
 <p>From 4.6.0 Poweradmin accepts a SAML response only as the answer to a sign-in started from the same browser. The request id travels in a short-lived <code>__Host-saml_flow</code> cookie, which browsers only keep over HTTPS (or on <code>localhost</code>), because the identity provider's POST to <code>/saml/acs</code> arrives without the session cookie.</p>
 <p>If users reach Poweradmin over plain HTTP on any other host, or you rely on sign-ins started from the identity provider's portal (IdP-initiated SSO), set <code>'allow_idp_initiated' =&gt; true</code> on that provider. It restores the pre-4.6.0 behaviour for that provider only. Responses are still checked for signature, audience and validity window.</p>
